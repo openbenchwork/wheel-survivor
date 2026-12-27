@@ -1,0 +1,499 @@
+{
+  "generated_at": "2026-12-27T09:32:06.956917+00:00",
+  "project": "wheel-survivor",
+  "version": "0.1.0",
+  "summary": {
+    "declared": 4,
+    "verified": 4,
+    "unverified_ids": [],
+    "verified_ids": [
+      "coowned-data-file-deleted",
+      "coowned-generated-script-deleted",
+      "pip-record-line-separator-split",
+      "pip-phantom-record-entry"
+    ],
+    "by_status": {
+      "known_report": 4,
+      "related_prior_art": 0
+    },
+    "verified_by_status": {
+      "known_report": 4,
+      "related_prior_art": 0
+    },
+    "observed_transitions": 12,
+    "expected_total": 12,
+    "expected_observed": 12,
+    "missing_expected": 0,
+    "unexpected_failures": 0,
+    "undeclared_expected_kinds": 0
+  },
+  "status_definitions": {
+    "known_report": "A public issue or PR already describes the observed failure mechanism.",
+    "related_prior_art": "Related public reports cover the surrounding mechanism, but not this exact fixture/installer."
+  },
+  "kinds": [
+    {
+      "id": "coowned-data-file-deleted",
+      "title": "Uninstall deletes a data file still owned by another installed distribution",
+      "description": "Two distributions claim the same installed data path. When one distribution is removed or upgraded without that file, its RECORD uninstall deletes the path even though the other distribution remains installed and still lists the path in its RECORD. A fresh environment with the final lock keeps the surviving owner's copy.",
+      "affected_installers": [
+        "uv",
+        "pip"
+      ],
+      "status": "known_report",
+      "references": [
+        "https://github.com/pypa/pip/issues/4625",
+        "https://github.com/astral-sh/uv/issues/15357",
+        "https://github.com/astral-sh/uv/issues/17645",
+        "https://github.com/astral-sh/uv/issues/20907",
+        "https://github.com/jpadilla/pyjwt/issues/938",
+        "https://pypi.org/project/wheelpaths/"
+      ],
+      "notes": "Prior art is explicit: pip #4625 (open since 2017) documents overwritten/conflicting files (using jwt vs PyJWT as its example), uv #15357 tracks conflicting-file/module warnings, and uv #17645 shows conflicting-file deletion corrupting an environment on sync. Our synthetic ws-104 is a minimal owner-removal reproducer; real-201 reproduces it with PyJWT 2.15.1 and legacy jwt 1.4.0. No new-undocumented claim is made.",
+      "representative_fixture": "ws-104-coowned-data-removal",
+      "representative_installer": "uv",
+      "expected_only_fresh_suffixes": [
+        "site-packages/shared/file.txt"
+      ],
+      "expected_only_incremental_suffixes": [],
+      "verified": true,
+      "observations": [
+        {
+          "fixture_id": "ws-101-coowned-data-upgrade",
+          "installer": "uv",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 1,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/shared/data.txt"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "ws-101-coowned-data-upgrade",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 1,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/shared/data.txt"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "ws-104-coowned-data-removal",
+          "installer": "uv",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 1,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/shared/file.txt"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "ws-104-coowned-data-removal",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 1,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/shared/file.txt"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "real-201-pyjwt-legacy-jwt-remove",
+          "installer": "uv",
+          "diff_counts": {
+            "only_fresh": 4,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/jwt/__init__.py",
+              "lib/python3.12/site-packages/jwt/exceptions.py",
+              "lib/python3.12/site-packages/jwt/py.typed",
+              "lib/python3.12/site-packages/jwt/utils.py"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "real-201-pyjwt-legacy-jwt-remove",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 4,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/jwt/__init__.py",
+              "lib/python3.12/site-packages/jwt/exceptions.py",
+              "lib/python3.12/site-packages/jwt/py.typed",
+              "lib/python3.12/site-packages/jwt/utils.py"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        }
+      ],
+      "observed_transitions": 6,
+      "representative_check": {
+        "fixture_id": "ws-104-coowned-data-removal",
+        "installer": "uv",
+        "status": "transition_failure",
+        "expected_only_fresh_ok": true,
+        "expected_only_incremental_ok": true,
+        "diff_counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "diff_paths": {
+          "only_fresh": [
+            "lib/python3.12/site-packages/shared/file.txt"
+          ],
+          "only_incremental": [],
+          "changed": []
+        }
+      }
+    },
+    {
+      "id": "coowned-generated-script-deleted",
+      "title": "Uninstall deletes a generated console/data script still owned by another distribution",
+      "description": "Two installed distributions provide the same script path (console script entry point or wheel .data/scripts file). Removing or upgrading one distribution away from that script deletes the surviving distribution's generated launcher too, while a fresh install of the final lock still contains it.",
+      "affected_installers": [
+        "uv",
+        "pip"
+      ],
+      "status": "known_report",
+      "references": [
+        "https://github.com/pypa/pip/issues/4670",
+        "https://github.com/pypa/pip/issues/5784",
+        "https://github.com/pypa/pip/issues/9110",
+        "https://github.com/astral-sh/uv/issues/15357"
+      ],
+      "notes": "pip #4670 (open) documents uninstall removing same-named scripts, and #5784/#9110 cover entry-point removal lifecycle issues; uv #15357 tracks conflicting installed paths more generally. ws-102 (console_scripts) and ws-103 (.data/scripts) isolate the script form of the co-owned deletion. Prior art, not a new undocumented claim.",
+      "representative_fixture": "ws-102-shared-console-script-upgrade",
+      "representative_installer": "uv",
+      "expected_only_fresh_suffixes": [
+        "bin/tool"
+      ],
+      "expected_only_incremental_suffixes": [],
+      "verified": true,
+      "observations": [
+        {
+          "fixture_id": "ws-102-shared-console-script-upgrade",
+          "installer": "uv",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "bin/tool"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "ws-102-shared-console-script-upgrade",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "bin/tool"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "ws-103-shared-data-script-removal",
+          "installer": "uv",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "bin/shared-tool"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        },
+        {
+          "fixture_id": "ws-103-shared-data-script-removal",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "bin/shared-tool"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        }
+      ],
+      "observed_transitions": 4,
+      "representative_check": {
+        "fixture_id": "ws-102-shared-console-script-upgrade",
+        "installer": "uv",
+        "status": "transition_failure",
+        "expected_only_fresh_ok": true,
+        "expected_only_incremental_ok": true,
+        "diff_counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "diff_paths": {
+          "only_fresh": [
+            "bin/tool"
+          ],
+          "only_incremental": [],
+          "changed": []
+        }
+      }
+    },
+    {
+      "id": "pip-record-line-separator-split",
+      "title": "pip splits a wheel RECORD row on U+2028, deleting an unrelated path and leaving its own file behind",
+      "description": "A wheel contains a file whose path includes U+2028 (LINE SEPARATOR). pip reads RECORD with text.splitlines(), splitting the row into two entries. On upgrade uninstall, pip deletes the unrelated second path (owned by another distribution) and fails to delete the original U+2028 file. Fresh install has the victim file; incremental environment does not and keeps the stale file.",
+      "affected_installers": [
+        "pip"
+      ],
+      "status": "known_report",
+      "references": [
+        "https://github.com/pypa/pip/issues/14482"
+      ],
+      "notes": "Exact reproduction of pip #14482 (open, reported 2026-12-04), framed as an upgrade transition: weird 1.0 -> 2.0 drops the U+2028 path while victim 1.0 keeps b.txt. uv 0.11.32 preserves equivalence on ws-105.",
+      "representative_fixture": "ws-105-pip-record-u2028-upgrade",
+      "representative_installer": "pip",
+      "expected_only_fresh_suffixes": [
+        "site-packages/b.txt"
+      ],
+      "expected_only_incremental_suffixes": [
+        "pkg/a b.txt"
+      ],
+      "verified": true,
+      "observations": [
+        {
+          "fixture_id": "ws-105-pip-record-u2028-upgrade",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 1,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 1
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/b.txt"
+            ],
+            "only_incremental": [
+              "lib/python3.12/site-packages/pkg/a b.txt"
+            ],
+            "changed": []
+          }
+        }
+      ],
+      "observed_transitions": 1,
+      "representative_check": {
+        "fixture_id": "ws-105-pip-record-u2028-upgrade",
+        "installer": "pip",
+        "status": "transition_failure",
+        "expected_only_fresh_ok": true,
+        "expected_only_incremental_ok": true,
+        "diff_counts": {
+          "only_fresh": 1,
+          "only_incremental": 1,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 1
+        },
+        "diff_paths": {
+          "only_fresh": [
+            "lib/python3.12/site-packages/b.txt"
+          ],
+          "only_incremental": [
+            "lib/python3.12/site-packages/pkg/a b.txt"
+          ],
+          "changed": []
+        }
+      }
+    },
+    {
+      "id": "pip-phantom-record-entry",
+      "title": "pip preserves a RECORD-only phantom row and deletes another package's file on uninstall",
+      "description": "A wheel ships a RECORD row for a path that is not in the wheel archive. pip preserves that row in the installed RECORD. When the distribution is upgraded away from that RECORD row, pip uninstalls the path from RECORD, deleting a file installed by another distribution. Fresh install keeps the victim file.",
+      "affected_installers": [
+        "pip"
+      ],
+      "status": "known_report",
+      "references": [
+        "https://github.com/pypa/pip/issues/13873",
+        "https://github.com/pypa/pip/issues/14050"
+      ],
+      "notes": "Reproduces pip #13873 (open, 2026-03-27; duplicate #14050) in a venv-contained victim-file form: phantom 1.0 -> 2.0 uninstall deletes victim_file.txt owned by victim10 1.0. uv 0.11.32 preserves equivalence on ws-106. No path outside the virtualenv is targeted.",
+      "representative_fixture": "ws-106-pip-phantom-record-upgrade",
+      "representative_installer": "pip",
+      "expected_only_fresh_suffixes": [
+        "site-packages/victim_file.txt"
+      ],
+      "expected_only_incremental_suffixes": [],
+      "verified": true,
+      "observations": [
+        {
+          "fixture_id": "ws-106-pip-phantom-record-upgrade",
+          "installer": "pip",
+          "diff_counts": {
+            "only_fresh": 1,
+            "only_incremental": 0,
+            "changed": 0,
+            "links_only_fresh": 0,
+            "links_only_incremental": 0,
+            "links_changed": 0,
+            "dirs_only_fresh": 0,
+            "dirs_only_incremental": 0
+          },
+          "diff_paths": {
+            "only_fresh": [
+              "lib/python3.12/site-packages/victim_file.txt"
+            ],
+            "only_incremental": [],
+            "changed": []
+          }
+        }
+      ],
+      "observed_transitions": 1,
+      "representative_check": {
+        "fixture_id": "ws-106-pip-phantom-record-upgrade",
+        "installer": "pip",
+        "status": "transition_failure",
+        "expected_only_fresh_ok": true,
+        "expected_only_incremental_ok": true,
+        "diff_counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "diff_paths": {
+          "only_fresh": [
+            "lib/python3.12/site-packages/victim_file.txt"
+          ],
+          "only_incremental": [],
+          "changed": []
+        }
+      }
+    }
+  ]
+}

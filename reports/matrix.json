@@ -1,0 +1,6281 @@
+{
+  "generated_at": "2026-12-27T09:33:48.379935+00:00",
+  "project": "wheel-survivor",
+  "version": "0.1.0",
+  "environment": {
+    "project": "wheel-survivor",
+    "version": "0.1.0",
+    "python": "3.12.13",
+    "python_requirement": "3.12",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu": "Intel(R) Core(TM) Ultra 5 235T",
+    "uv": {
+      "pinned": "0.11.32",
+      "detected": "0.11.32",
+      "available": true
+    },
+    "pip": {
+      "pinned": "26.3.1",
+      "detected": "26.3.1",
+      "available": true
+    },
+    "venv_creator": "uv venv --seed --python 3.12",
+    "allow_blocked_installers": []
+  },
+  "settings": {
+    "scenarios": 60,
+    "installers": [
+      "uv",
+      "pip"
+    ],
+    "templates": [
+      "remove-data-owner",
+      "upgrade-drops-data",
+      "remove-console-script-owner",
+      "upgrade-drops-console-script",
+      "remove-data-script-owner",
+      "upgrade-drops-one-of-two-files",
+      "remove-data-and-script-owner",
+      "remove-data-owner-with-extras",
+      "remove-all-data-owners",
+      "replace-shared-owners-with-new-package"
+    ],
+    "deterministic": true
+  },
+  "summary": {
+    "scenarios": 60,
+    "installers": [
+      "uv",
+      "pip"
+    ],
+    "expected_transitions": 120,
+    "completed_transitions": 120,
+    "all_scenarios_collision_bearing": true,
+    "collision_bearing_scenarios": 60,
+    "collision_bearing_transitions": 120,
+    "equivalent_transitions": 18,
+    "transition_failures": 102,
+    "harness_errors": 0,
+    "by_status": {
+      "equivalent": 18,
+      "transition_failure": 102,
+      "harness_error": 0
+    },
+    "by_installer": {
+      "uv": {
+        "equivalent": 12,
+        "transition_failure": 48,
+        "harness_error": 0
+      },
+      "pip": {
+        "equivalent": 6,
+        "transition_failure": 54,
+        "harness_error": 0
+      }
+    },
+    "by_template": {
+      "remove-all-data-owners": {
+        "equivalent": 12,
+        "transition_failure": 0,
+        "harness_error": 0
+      },
+      "remove-console-script-owner": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "remove-data-and-script-owner": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "remove-data-owner": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "remove-data-owner-with-extras": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "remove-data-script-owner": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "replace-shared-owners-with-new-package": {
+        "equivalent": 6,
+        "transition_failure": 6,
+        "harness_error": 0
+      },
+      "upgrade-drops-console-script": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "upgrade-drops-data": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      },
+      "upgrade-drops-one-of-two-files": {
+        "equivalent": 0,
+        "transition_failure": 12,
+        "harness_error": 0
+      }
+    },
+    "kill_criterion": {
+      "description": "Current installers preserve equivalence across 100 collision-bearing transitions",
+      "required_collision_bearing_transitions": 100,
+      "completed_transitions": 120,
+      "collision_bearing_transitions_completed": 120,
+      "evaluated": true,
+      "all_equivalent": false,
+      "triggered": false,
+      "note": "Not triggered: one or more transition failures were observed."
+    }
+  },
+  "criteria": {
+    "at_least_100_collision_bearing_transitions_completed": true,
+    "all_scenarios_collision_bearing": true,
+    "all_installers_exercised": true,
+    "no_harness_errors": true,
+    "transition_failures_found": true,
+    "kill_criterion_triggered": false,
+    "health_ok": true,
+    "success": true
+  },
+  "started_at": "2026-12-27T09:32:06.961364+00:00",
+  "updated_at": "2026-12-27T09:33:48.377330+00:00",
+  "completed": true,
+  "rows": [
+    {
+      "index": 0,
+      "fixture_id": "mx-000-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m000.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.185
+    },
+    {
+      "index": 1,
+      "fixture_id": "mx-000-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m000.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.731
+    },
+    {
+      "index": 2,
+      "fixture_id": "mx-001-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m001.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.195
+    },
+    {
+      "index": 3,
+      "fixture_id": "mx-001-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m001.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.325
+    },
+    {
+      "index": 4,
+      "fixture_id": "mx-002-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m002"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.184
+    },
+    {
+      "index": 5,
+      "fixture_id": "mx-002-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m002"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.622
+    },
+    {
+      "index": 6,
+      "fixture_id": "mx-003-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m003"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.202
+    },
+    {
+      "index": 7,
+      "fixture_id": "mx-003-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m003"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.365
+    },
+    {
+      "index": 8,
+      "fixture_id": "mx-004-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m004"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.2
+    },
+    {
+      "index": 9,
+      "fixture_id": "mx-004-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m004"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.71
+    },
+    {
+      "index": 10,
+      "fixture_id": "mx-005-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m005.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.199
+    },
+    {
+      "index": 11,
+      "fixture_id": "mx-005-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m005.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.369
+    },
+    {
+      "index": 12,
+      "fixture_id": "mx-006-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m006",
+          "lib/python3.12/site-packages/shared/data_m006.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.218
+    },
+    {
+      "index": 13,
+      "fixture_id": "mx-006-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m006",
+          "lib/python3.12/site-packages/shared/data_m006.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.647
+    },
+    {
+      "index": 14,
+      "fixture_id": "mx-007-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m007.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.19
+    },
+    {
+      "index": 15,
+      "fixture_id": "mx-007-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m007.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.638
+    },
+    {
+      "index": 16,
+      "fixture_id": "mx-008-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.2
+    },
+    {
+      "index": 17,
+      "fixture_id": "mx-008-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.334
+    },
+    {
+      "index": 18,
+      "fixture_id": "mx-009-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.195
+    },
+    {
+      "index": 19,
+      "fixture_id": "mx-009-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m009.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.348
+    },
+    {
+      "index": 20,
+      "fixture_id": "mx-010-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m010.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.207
+    },
+    {
+      "index": 21,
+      "fixture_id": "mx-010-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m010.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.631
+    },
+    {
+      "index": 22,
+      "fixture_id": "mx-011-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m011.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.195
+    },
+    {
+      "index": 23,
+      "fixture_id": "mx-011-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m011.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.329
+    },
+    {
+      "index": 24,
+      "fixture_id": "mx-012-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m012"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.211
+    },
+    {
+      "index": 25,
+      "fixture_id": "mx-012-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m012"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.628
+    },
+    {
+      "index": 26,
+      "fixture_id": "mx-013-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m013"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.201
+    },
+    {
+      "index": 27,
+      "fixture_id": "mx-013-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m013"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.322
+    },
+    {
+      "index": 28,
+      "fixture_id": "mx-014-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m014"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.199
+    },
+    {
+      "index": 29,
+      "fixture_id": "mx-014-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m014"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.611
+    },
+    {
+      "index": 30,
+      "fixture_id": "mx-015-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 1,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m015.txt"
+        ],
+        "only_incremental": [],
+        "changed": [
+          "lib/python3.12/site-packages/shared/two_m015.txt"
+        ],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 1,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.215
+    },
+    {
+      "index": 31,
+      "fixture_id": "mx-015-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m015.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.334
+    },
+    {
+      "index": 32,
+      "fixture_id": "mx-016-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m016",
+          "lib/python3.12/site-packages/shared/data_m016.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.19
+    },
+    {
+      "index": 33,
+      "fixture_id": "mx-016-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m016",
+          "lib/python3.12/site-packages/shared/data_m016.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.629
+    },
+    {
+      "index": 34,
+      "fixture_id": "mx-017-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m017.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.191
+    },
+    {
+      "index": 35,
+      "fixture_id": "mx-017-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m017.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.643
+    },
+    {
+      "index": 36,
+      "fixture_id": "mx-018-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.189
+    },
+    {
+      "index": 37,
+      "fixture_id": "mx-018-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.332
+    },
+    {
+      "index": 38,
+      "fixture_id": "mx-019-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.188
+    },
+    {
+      "index": 39,
+      "fixture_id": "mx-019-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m019.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.348
+    },
+    {
+      "index": 40,
+      "fixture_id": "mx-020-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m020.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.194
+    },
+    {
+      "index": 41,
+      "fixture_id": "mx-020-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m020.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.619
+    },
+    {
+      "index": 42,
+      "fixture_id": "mx-021-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m021.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.192
+    },
+    {
+      "index": 43,
+      "fixture_id": "mx-021-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m021.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.323
+    },
+    {
+      "index": 44,
+      "fixture_id": "mx-022-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m022"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.203
+    },
+    {
+      "index": 45,
+      "fixture_id": "mx-022-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m022"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.628
+    },
+    {
+      "index": 46,
+      "fixture_id": "mx-023-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m023"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.205
+    },
+    {
+      "index": 47,
+      "fixture_id": "mx-023-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m023"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.332
+    },
+    {
+      "index": 48,
+      "fixture_id": "mx-024-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m024"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.191
+    },
+    {
+      "index": 49,
+      "fixture_id": "mx-024-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m024"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.621
+    },
+    {
+      "index": 50,
+      "fixture_id": "mx-025-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 1,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m025.txt"
+        ],
+        "only_incremental": [],
+        "changed": [
+          "lib/python3.12/site-packages/shared/two_m025.txt"
+        ],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 1,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.18
+    },
+    {
+      "index": 51,
+      "fixture_id": "mx-025-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m025.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.352
+    },
+    {
+      "index": 52,
+      "fixture_id": "mx-026-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m026",
+          "lib/python3.12/site-packages/shared/data_m026.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.204
+    },
+    {
+      "index": 53,
+      "fixture_id": "mx-026-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m026",
+          "lib/python3.12/site-packages/shared/data_m026.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.638
+    },
+    {
+      "index": 54,
+      "fixture_id": "mx-027-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m027.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.198
+    },
+    {
+      "index": 55,
+      "fixture_id": "mx-027-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m027.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.632
+    },
+    {
+      "index": 56,
+      "fixture_id": "mx-028-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.183
+    },
+    {
+      "index": 57,
+      "fixture_id": "mx-028-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.345
+    },
+    {
+      "index": 58,
+      "fixture_id": "mx-029-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.19
+    },
+    {
+      "index": 59,
+      "fixture_id": "mx-029-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m029.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.353
+    },
+    {
+      "index": 60,
+      "fixture_id": "mx-030-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m030.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.184
+    },
+    {
+      "index": 61,
+      "fixture_id": "mx-030-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m030.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.637
+    },
+    {
+      "index": 62,
+      "fixture_id": "mx-031-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m031.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.18
+    },
+    {
+      "index": 63,
+      "fixture_id": "mx-031-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m031.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.33
+    },
+    {
+      "index": 64,
+      "fixture_id": "mx-032-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m032"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.205
+    },
+    {
+      "index": 65,
+      "fixture_id": "mx-032-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m032"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.625
+    },
+    {
+      "index": 66,
+      "fixture_id": "mx-033-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m033"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.206
+    },
+    {
+      "index": 67,
+      "fixture_id": "mx-033-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m033"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.336
+    },
+    {
+      "index": 68,
+      "fixture_id": "mx-034-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m034"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.207
+    },
+    {
+      "index": 69,
+      "fixture_id": "mx-034-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m034"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.62
+    },
+    {
+      "index": 70,
+      "fixture_id": "mx-035-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 1,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m035.txt"
+        ],
+        "only_incremental": [],
+        "changed": [
+          "lib/python3.12/site-packages/shared/two_m035.txt"
+        ],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 1,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.184
+    },
+    {
+      "index": 71,
+      "fixture_id": "mx-035-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m035.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.338
+    },
+    {
+      "index": 72,
+      "fixture_id": "mx-036-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m036",
+          "lib/python3.12/site-packages/shared/data_m036.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.2
+    },
+    {
+      "index": 73,
+      "fixture_id": "mx-036-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m036",
+          "lib/python3.12/site-packages/shared/data_m036.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.632
+    },
+    {
+      "index": 74,
+      "fixture_id": "mx-037-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m037.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.186
+    },
+    {
+      "index": 75,
+      "fixture_id": "mx-037-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m037.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.641
+    },
+    {
+      "index": 76,
+      "fixture_id": "mx-038-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.172
+    },
+    {
+      "index": 77,
+      "fixture_id": "mx-038-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.355
+    },
+    {
+      "index": 78,
+      "fixture_id": "mx-039-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.2
+    },
+    {
+      "index": 79,
+      "fixture_id": "mx-039-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m039.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.361
+    },
+    {
+      "index": 80,
+      "fixture_id": "mx-040-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m040.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.195
+    },
+    {
+      "index": 81,
+      "fixture_id": "mx-040-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m040.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.65
+    },
+    {
+      "index": 82,
+      "fixture_id": "mx-041-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m041.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.19
+    },
+    {
+      "index": 83,
+      "fixture_id": "mx-041-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m041.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.373
+    },
+    {
+      "index": 84,
+      "fixture_id": "mx-042-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m042"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.203
+    },
+    {
+      "index": 85,
+      "fixture_id": "mx-042-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m042"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.655
+    },
+    {
+      "index": 86,
+      "fixture_id": "mx-043-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m043"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.194
+    },
+    {
+      "index": 87,
+      "fixture_id": "mx-043-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m043"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.338
+    },
+    {
+      "index": 88,
+      "fixture_id": "mx-044-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m044"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.193
+    },
+    {
+      "index": 89,
+      "fixture_id": "mx-044-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m044"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.641
+    },
+    {
+      "index": 90,
+      "fixture_id": "mx-045-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m045.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.211
+    },
+    {
+      "index": 91,
+      "fixture_id": "mx-045-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m045.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.337
+    },
+    {
+      "index": 92,
+      "fixture_id": "mx-046-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m046",
+          "lib/python3.12/site-packages/shared/data_m046.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.186
+    },
+    {
+      "index": 93,
+      "fixture_id": "mx-046-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m046",
+          "lib/python3.12/site-packages/shared/data_m046.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.641
+    },
+    {
+      "index": 94,
+      "fixture_id": "mx-047-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m047.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.196
+    },
+    {
+      "index": 95,
+      "fixture_id": "mx-047-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m047.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.636
+    },
+    {
+      "index": 96,
+      "fixture_id": "mx-048-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.196
+    },
+    {
+      "index": 97,
+      "fixture_id": "mx-048-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.343
+    },
+    {
+      "index": 98,
+      "fixture_id": "mx-049-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.201
+    },
+    {
+      "index": 99,
+      "fixture_id": "mx-049-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m049.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.358
+    },
+    {
+      "index": 100,
+      "fixture_id": "mx-050-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m050.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.206
+    },
+    {
+      "index": 101,
+      "fixture_id": "mx-050-remove-data-owner",
+      "template": "remove-data-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m050.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.634
+    },
+    {
+      "index": 102,
+      "fixture_id": "mx-051-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m051.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.186
+    },
+    {
+      "index": 103,
+      "fixture_id": "mx-051-upgrade-drops-data",
+      "template": "upgrade-drops-data",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m051.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.339
+    },
+    {
+      "index": 104,
+      "fixture_id": "mx-052-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m052"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.196
+    },
+    {
+      "index": 105,
+      "fixture_id": "mx-052-remove-console-script-owner",
+      "template": "remove-console-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m052"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.633
+    },
+    {
+      "index": 106,
+      "fixture_id": "mx-053-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m053"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.216
+    },
+    {
+      "index": 107,
+      "fixture_id": "mx-053-upgrade-drops-console-script",
+      "template": "upgrade-drops-console-script",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m053"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.338
+    },
+    {
+      "index": 108,
+      "fixture_id": "mx-054-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m054"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.194
+    },
+    {
+      "index": 109,
+      "fixture_id": "mx-054-remove-data-script-owner",
+      "template": "remove-data-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m054"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.637
+    },
+    {
+      "index": 110,
+      "fixture_id": "mx-055-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 1,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m055.txt"
+        ],
+        "only_incremental": [],
+        "changed": [
+          "lib/python3.12/site-packages/shared/two_m055.txt"
+        ],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 1,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.209
+    },
+    {
+      "index": 111,
+      "fixture_id": "mx-055-upgrade-drops-one-of-two-files",
+      "template": "upgrade-drops-one-of-two-files",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m055.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.342
+    },
+    {
+      "index": 112,
+      "fixture_id": "mx-056-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m056",
+          "lib/python3.12/site-packages/shared/data_m056.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.176
+    },
+    {
+      "index": 113,
+      "fixture_id": "mx-056-remove-data-and-script-owner",
+      "template": "remove-data-and-script-owner",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 2,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "bin/tool-m056",
+          "lib/python3.12/site-packages/shared/data_m056.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 2,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.64
+    },
+    {
+      "index": 114,
+      "fixture_id": "mx-057-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m057.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.2
+    },
+    {
+      "index": 115,
+      "fixture_id": "mx-057-remove-data-owner-with-extras",
+      "template": "remove-data-owner-with-extras",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m057.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.643
+    },
+    {
+      "index": 116,
+      "fixture_id": "mx-058-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.17
+    },
+    {
+      "index": 117,
+      "fixture_id": "mx-058-remove-all-data-owners",
+      "template": "remove-all-data-owners",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.345
+    },
+    {
+      "index": 118,
+      "fixture_id": "mx-059-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "uv",
+      "collision_bearing": true,
+      "status": "equivalent",
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 0,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 0,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 0.207
+    },
+    {
+      "index": 119,
+      "fixture_id": "mx-059-replace-shared-owners-with-new-package",
+      "template": "replace-shared-owners-with-new-package",
+      "installer": "pip",
+      "collision_bearing": true,
+      "status": "transition_failure",
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          "lib/python3.12/site-packages/shared/data_m059.txt"
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "diff_counts": {
+        "only_fresh": 1,
+        "only_incremental": 0,
+        "changed": 0,
+        "links_only_fresh": 0,
+        "links_only_incremental": 0,
+        "links_changed": 0,
+        "dirs_only_fresh": 1,
+        "dirs_only_incremental": 0
+      },
+      "commands_returncodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harness_error": null,
+      "duration_s": 1.364
+    }
+  ],
+  "status_definitions": {
+    "known_report": "A public issue or PR already describes the observed failure mechanism.",
+    "related_prior_art": "Related public reports cover the surrounding mechanism, but not this exact fixture/installer."
+  }
+}

@@ -1,0 +1,1456 @@
+{
+  "generated_at": "2026-12-27T09:32:06.956917+00:00",
+  "project": "wheel-survivor",
+  "version": "0.1.0",
+  "summary": {
+    "fixtures": 14,
+    "synthetic_fixtures": 11,
+    "real_fixtures": 3,
+    "controls": 7,
+    "failure_fixtures": 7,
+    "collision_bearing_fixtures": 5,
+    "expected_failure_pairs": 12,
+    "tags": {
+      "collision": 8,
+      "control": 7,
+      "data-file": 3,
+      "failure": 7,
+      "handoff": 1,
+      "minimal": 1,
+      "pip-only": 2,
+      "real-wheel": 3,
+      "record-parsing": 2,
+      "removal": 1,
+      "replace": 1,
+      "script": 3,
+      "upgrade": 4,
+      "variant-switch": 1
+    }
+  },
+  "fixtures": [
+    {
+      "id": "ws-001-benign-upgrade",
+      "title": "Single-package upgrade replaces files and console script",
+      "description": "Upgrade benign 1.0 -> 2.0 with removed/added/changed files and a changed console entry point.",
+      "tags": [
+        "control",
+        "upgrade"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "benign",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "benign",
+          "version": "2.0"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [],
+      "wheels": [
+        {
+          "name": "benign",
+          "version": "1.0",
+          "filename": "benign-1.0-py3-none-any.whl",
+          "sha256": "ee2bc8c2c4623a10a8a7623d1e3512c4ad0a701a566776ef66d0d1bd14eb332c",
+          "size": 1477,
+          "entry_points": {
+            "benign-cli": "benign:main"
+          },
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "benign/__init__.py",
+              "size": 16,
+              "sha256": "a8310b3e592c152c162eab2575f70ede1f361d433da9b45e993c5c7639f525bf",
+              "text": "VERSION = '1.0'\n"
+            },
+            {
+              "path": "benign/changed.txt",
+              "size": 4,
+              "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+              "text": "one\n"
+            },
+            {
+              "path": "benign/old.txt",
+              "size": 4,
+              "sha256": "01d09d19c2139a46aebfb577780d123d7396e97201bc7ead210a2ebff8239dee",
+              "text": "old\n"
+            }
+          ],
+          "destinations": {
+            "benign/__init__.py": "wheel-file",
+            "benign/changed.txt": "wheel-file",
+            "benign/old.txt": "wheel-file",
+            "bin/benign-cli": "console-script"
+          }
+        },
+        {
+          "name": "benign",
+          "version": "2.0",
+          "filename": "benign-2.0-py3-none-any.whl",
+          "sha256": "f55a238ee26676cc5d892c3fc6437d1af33f142218f9c96858a114f274e11f11",
+          "size": 1477,
+          "entry_points": {
+            "benign-cli": "benign:main2"
+          },
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "benign/__init__.py",
+              "size": 16,
+              "sha256": "f3c7b60e8f779c6dde18c9cc247d55cb8d8ad55030596632c122e989a368f6dd",
+              "text": "VERSION = '2.0'\n"
+            },
+            {
+              "path": "benign/changed.txt",
+              "size": 4,
+              "sha256": "27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a",
+              "text": "two\n"
+            },
+            {
+              "path": "benign/new.txt",
+              "size": 4,
+              "sha256": "7aa7a5359173d05b63cfd682e3c38487f3cb4f7f1d60659fe59fab1505977d4c",
+              "text": "new\n"
+            }
+          ],
+          "destinations": {
+            "benign/__init__.py": "wheel-file",
+            "benign/changed.txt": "wheel-file",
+            "benign/new.txt": "wheel-file",
+            "bin/benign-cli": "console-script"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-002-benign-replace-package",
+      "title": "Replace one distribution with a differently named distribution",
+      "description": "Lock A contains oldpkg; lock B replaces it with newpkg.",
+      "tags": [
+        "control",
+        "replace"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "oldpkg",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "newpkg",
+          "version": "1.0"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [],
+      "wheels": [
+        {
+          "name": "oldpkg",
+          "version": "1.0",
+          "filename": "oldpkg-1.0-py3-none-any.whl",
+          "sha256": "e3fa49630f23eb7385e7bf78071d32a32d94f6a4241a6d2db4970223ea3daeb6",
+          "size": 922,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "oldpkg/__init__.py",
+              "size": 15,
+              "sha256": "7881ddd0f6f7ae9d7db08cbffc601ac3b5fadf2433d1312d6021e9edec537947",
+              "text": "MARKER = 'old'\n"
+            }
+          ],
+          "destinations": {
+            "oldpkg/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "newpkg",
+          "version": "1.0",
+          "filename": "newpkg-1.0-py3-none-any.whl",
+          "sha256": "47547d86323ba28719a42719b14b02c116079c38158fd48395714f599053bb60",
+          "size": 1162,
+          "entry_points": {
+            "newpkg-cli": "newpkg:main"
+          },
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "newpkg/__init__.py",
+              "size": 15,
+              "sha256": "e9201d09b9fd2a68f8a3ce67737fd72e99f9befd740815c591d8f15a1f61dc01",
+              "text": "MARKER = 'new'\n"
+            }
+          ],
+          "destinations": {
+            "newpkg/__init__.py": "wheel-file",
+            "bin/newpkg-cli": "console-script"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-003-benign-data-script-update",
+      "title": "Upgrade updates a .data/scripts file",
+      "description": "datascript 1.0 -> 2.0 changes its wheel .data/scripts payload.",
+      "tags": [
+        "control",
+        "upgrade",
+        "script"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "datascript",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "datascript",
+          "version": "2.0"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [],
+      "wheels": [
+        {
+          "name": "datascript",
+          "version": "1.0",
+          "filename": "datascript-1.0-py3-none-any.whl",
+          "sha256": "545d9d232b9e635a09b0174e167108fcf27da47509bbba3988857727d2001919",
+          "size": 1171,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "datascript-1.0.data/scripts/dtool",
+              "size": 19,
+              "sha256": "f5dd87fa1cf3d592ff0ba84641abfe39bacecaad5e003c74aa181ccb54c2cc9a",
+              "text": "#!/bin/sh\necho one\n"
+            },
+            {
+              "path": "datascript/__init__.py",
+              "size": 15,
+              "sha256": "60fe0dff074fdf0bb91acf7b534fd4e148b2ded5be55e9ba2d2423223bc7579d",
+              "text": "MARKER = 'one'\n"
+            }
+          ],
+          "destinations": {
+            "bin/dtool": "data-script",
+            "datascript/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "datascript",
+          "version": "2.0",
+          "filename": "datascript-2.0-py3-none-any.whl",
+          "sha256": "b9ac14a85f7eda437bfd81743173b6a993e9779ccbc1ef5947f5d05f9b317af8",
+          "size": 1173,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "datascript-2.0.data/scripts/dtool",
+              "size": 19,
+              "sha256": "51d5cad9e6f349ce2489603af84fbc2b83222a0b8bd10f212332964f7c8c3f21",
+              "text": "#!/bin/sh\necho two\n"
+            },
+            {
+              "path": "datascript/__init__.py",
+              "size": 15,
+              "sha256": "dd8b337e233011d1927239b5e018cefa993266ae24cefb23257baf263874f3aa",
+              "text": "MARKER = 'two'\n"
+            }
+          ],
+          "destinations": {
+            "bin/dtool": "data-script",
+            "datascript/__init__.py": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-004-benign-handoff-shared-file",
+      "title": "Remove old owner and upgrade another package to supply its path",
+      "description": "leave 1.0 supplies shared/swap.txt; lock B removes leave and upgrades join 1.0 -> 2.0 so join 2.0 supplies shared/swap.txt.",
+      "tags": [
+        "control",
+        "collision",
+        "handoff"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "join",
+          "version": "1.0"
+        },
+        {
+          "name": "leave",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "join",
+          "version": "2.0"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [],
+      "wheels": [
+        {
+          "name": "join",
+          "version": "1.0",
+          "filename": "join-1.0-py3-none-any.whl",
+          "sha256": "0ade0510ebcbc89b2d9781b8686ec39711351bbadcd14c7fc10e46d24fc3b67a",
+          "size": 903,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "join/__init__.py",
+              "size": 18,
+              "sha256": "f2c9af33f1292b7c6acb950d01d9eedac0f5035508ca93a2371dec06bff2ccb5",
+              "text": "MARKER = 'join-1'\n"
+            }
+          ],
+          "destinations": {
+            "join/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "join",
+          "version": "2.0",
+          "filename": "join-2.0-py3-none-any.whl",
+          "sha256": "31960aca9a7535c73d23af83f3771684c3677a735a788be017b53f522ed97d82",
+          "size": 1070,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "join/__init__.py",
+              "size": 18,
+              "sha256": "7a8ee0031dabbeb39d793a03435e756319999ac7e1cce390c5a05084e3fa1823",
+              "text": "MARKER = 'join-2'\n"
+            },
+            {
+              "path": "shared/swap.txt",
+              "size": 9,
+              "sha256": "1e7e6411ea5af9c2fba7f4f3264dbac1c55256d2d4e76430f3dcf139d24e1023",
+              "text": "join-new\n"
+            }
+          ],
+          "destinations": {
+            "join/__init__.py": "wheel-file",
+            "shared/swap.txt": "wheel-file"
+          }
+        },
+        {
+          "name": "leave",
+          "version": "1.0",
+          "filename": "leave-1.0-py3-none-any.whl",
+          "sha256": "e874ddba39cf37665bbbd4014276e5e202939aa6a5c01eb32e0c8a1e4de5bb21",
+          "size": 1083,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "leave/__init__.py",
+              "size": 19,
+              "sha256": "0196f7ba5cc1994a2e2eb6e63e5aa7d49addf12c672fe125c59ae689d25b5d01",
+              "text": "MARKER = 'leave-1'\n"
+            },
+            {
+              "path": "shared/swap.txt",
+              "size": 10,
+              "sha256": "c0a65d0ea874f1daf31e1b7e34bae170e1e54abb4983ea2a40367d9a68d00c26",
+              "text": "leave-old\n"
+            }
+          ],
+          "destinations": {
+            "leave/__init__.py": "wheel-file",
+            "shared/swap.txt": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-005-benign-remove-all-shared-owners",
+      "title": "Upgrade removes every owner of a shared path",
+      "description": "alpha 1.0 and beta 1.0 both supply shared/both-gone.txt; alpha 2.0 and beta 2.0 both drop it, so neither fresh nor incremental needs it.",
+      "tags": [
+        "control",
+        "collision",
+        "upgrade"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "alpha",
+          "version": "1.0"
+        },
+        {
+          "name": "beta",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "alpha",
+          "version": "2.0"
+        },
+        {
+          "name": "beta",
+          "version": "2.0"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [
+        {
+          "lock": "lock_a",
+          "path": "shared/both-gone.txt",
+          "owners": [
+            "alpha==1.0",
+            "beta==1.0"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "name": "alpha",
+          "version": "1.0",
+          "filename": "alpha-1.0-py3-none-any.whl",
+          "sha256": "ef625fb489baccd903f137984709e2be6f9cd32556d32993663c6addb5f6fe76",
+          "size": 1088,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "alpha/__init__.py",
+              "size": 14,
+              "sha256": "e851b7bb9bf125eebc1ccdb9602e4e47ed223827c79a34d4611cae50fb0491a4",
+              "text": "MARKER = 'a1'\n"
+            },
+            {
+              "path": "shared/both-gone.txt",
+              "size": 6,
+              "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+              "text": "alpha\n"
+            }
+          ],
+          "destinations": {
+            "alpha/__init__.py": "wheel-file",
+            "shared/both-gone.txt": "wheel-file"
+          }
+        },
+        {
+          "name": "alpha",
+          "version": "2.0",
+          "filename": "alpha-2.0-py3-none-any.whl",
+          "sha256": "5820cc53bc68bff3252c1c35eda6d3c365adc38f042526a254dc14b36ae1adfa",
+          "size": 910,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "alpha/__init__.py",
+              "size": 14,
+              "sha256": "5094aa4e0a67042736ae9f8bfac694c8459f91b2ee98954f7df2833a1a840fe5",
+              "text": "MARKER = 'a2'\n"
+            }
+          ],
+          "destinations": {
+            "alpha/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "beta",
+          "version": "1.0",
+          "filename": "beta-1.0-py3-none-any.whl",
+          "sha256": "b874a7c91f1dfeaaa4c2152e6a15868a511741b1b96e13d88de37ca74b712c3b",
+          "size": 1077,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "beta/__init__.py",
+              "size": 14,
+              "sha256": "79042373ad5e6692d4d9e5bebf8b6f6fab1aee10678fa80c9781720844f3072e",
+              "text": "MARKER = 'b1'\n"
+            },
+            {
+              "path": "shared/both-gone.txt",
+              "size": 5,
+              "sha256": "f2c82decdd7181cf98945929a62598db7e6b477e11f6e0eb0ae97020eff151ad",
+              "text": "beta\n"
+            }
+          ],
+          "destinations": {
+            "beta/__init__.py": "wheel-file",
+            "shared/both-gone.txt": "wheel-file"
+          }
+        },
+        {
+          "name": "beta",
+          "version": "2.0",
+          "filename": "beta-2.0-py3-none-any.whl",
+          "sha256": "6f5292b73274603a66eb251dfc4817adf86a54dc66974ce45e42c72215053395",
+          "size": 901,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "beta/__init__.py",
+              "size": 14,
+              "sha256": "2498c704160a6b4ddec9fa14592aab70fdd195928012b210827bd366b5135951",
+              "text": "MARKER = 'b2'\n"
+            }
+          ],
+          "destinations": {
+            "beta/__init__.py": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-101-coowned-data-upgrade",
+      "title": "Shared data file disappears when one owner upgrades and drops it",
+      "description": "alpha 1.0 and beta 1.0 both ship shared/data.txt; beta stays 1.0 while alpha upgrades to 2.0 without shared/data.txt. Fresh B has beta's copy; incremental sync loses it.",
+      "tags": [
+        "failure",
+        "collision",
+        "data-file"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "alpha",
+          "version": "1.0"
+        },
+        {
+          "name": "beta",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "alpha",
+          "version": "2.0"
+        },
+        {
+          "name": "beta",
+          "version": "1.0"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "uv",
+          "kind": "coowned-data-file-deleted"
+        },
+        {
+          "installer": "pip",
+          "kind": "coowned-data-file-deleted"
+        }
+      ],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [
+        {
+          "lock": "lock_a",
+          "path": "shared/data.txt",
+          "owners": [
+            "alpha==1.0",
+            "beta==1.0"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "name": "alpha",
+          "version": "1.0",
+          "filename": "alpha-1.0-py3-none-any.whl",
+          "sha256": "6ee19de22bd7487d47a04f7e8ba66a8d3c4b04ed04954da571c9cbab84211919",
+          "size": 1076,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "alpha/__init__.py",
+              "size": 14,
+              "sha256": "e851b7bb9bf125eebc1ccdb9602e4e47ed223827c79a34d4611cae50fb0491a4",
+              "text": "MARKER = 'a1'\n"
+            },
+            {
+              "path": "shared/data.txt",
+              "size": 9,
+              "sha256": "7e328a22d686c5868275c2a5803276cc01699b506cc758faa63ea523f1e9056c",
+              "text": "alpha-v1\n"
+            }
+          ],
+          "destinations": {
+            "alpha/__init__.py": "wheel-file",
+            "shared/data.txt": "wheel-file"
+          }
+        },
+        {
+          "name": "alpha",
+          "version": "2.0",
+          "filename": "alpha-2.0-py3-none-any.whl",
+          "sha256": "5820cc53bc68bff3252c1c35eda6d3c365adc38f042526a254dc14b36ae1adfa",
+          "size": 910,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "alpha/__init__.py",
+              "size": 14,
+              "sha256": "5094aa4e0a67042736ae9f8bfac694c8459f91b2ee98954f7df2833a1a840fe5",
+              "text": "MARKER = 'a2'\n"
+            }
+          ],
+          "destinations": {
+            "alpha/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "beta",
+          "version": "1.0",
+          "filename": "beta-1.0-py3-none-any.whl",
+          "sha256": "a12d2a74c6af12f78af03ba9a58c756f7234ba4905dd321a1282fe91950b7aeb",
+          "size": 1064,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "beta/__init__.py",
+              "size": 14,
+              "sha256": "79042373ad5e6692d4d9e5bebf8b6f6fab1aee10678fa80c9781720844f3072e",
+              "text": "MARKER = 'b1'\n"
+            },
+            {
+              "path": "shared/data.txt",
+              "size": 8,
+              "sha256": "4e0d29f86a6845176283023ee2eff5b740aaaf69d71adbe5b4aee99eb43e5876",
+              "text": "beta-v1\n"
+            }
+          ],
+          "destinations": {
+            "beta/__init__.py": "wheel-file",
+            "shared/data.txt": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-102-shared-console-script-upgrade",
+      "title": "Shared console script disappears when one provider drops its entry point",
+      "description": "scripter 1.0 and scripter2 1.0 both declare console script 'tool'; scripter upgrades to 2.0 without the entry point while scripter2 stays. Fresh B has bin/tool from scripter2; incremental sync loses it.",
+      "tags": [
+        "failure",
+        "collision",
+        "script"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "scripter",
+          "version": "1.0"
+        },
+        {
+          "name": "scripter2",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "scripter",
+          "version": "2.0"
+        },
+        {
+          "name": "scripter2",
+          "version": "1.0"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "uv",
+          "kind": "coowned-generated-script-deleted"
+        },
+        {
+          "installer": "pip",
+          "kind": "coowned-generated-script-deleted"
+        }
+      ],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [
+        {
+          "lock": "lock_a",
+          "path": "bin/tool",
+          "owners": [
+            "scripter==1.0",
+            "scripter2==1.0"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "name": "scripter",
+          "version": "1.0",
+          "filename": "scripter-1.0-py3-none-any.whl",
+          "sha256": "7145163ad5c9b6d91ea1d00913cd29eac2bd5c5ceba7335cd41862e38867476d",
+          "size": 1178,
+          "entry_points": {
+            "tool": "scripter:main"
+          },
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "scripter/__init__.py",
+              "size": 14,
+              "sha256": "258e836ff2f3b329f1d74007654d6acc62c105147c33c1e70ae3b4e29206356d",
+              "text": "MARKER = 's1'\n"
+            }
+          ],
+          "destinations": {
+            "scripter/__init__.py": "wheel-file",
+            "bin/tool": "console-script"
+          }
+        },
+        {
+          "name": "scripter",
+          "version": "2.0",
+          "filename": "scripter-2.0-py3-none-any.whl",
+          "sha256": "39aed2adc6ff7fad0454bc9526453fcc4e9f26db0f212c1e39f968129ddb33c3",
+          "size": 938,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "scripter/__init__.py",
+              "size": 14,
+              "sha256": "05d1e9d8f743e2e8595a6ddd0fc2410e03f3f96caae68d2307b549b8f6696a8a",
+              "text": "MARKER = 's2'\n"
+            }
+          ],
+          "destinations": {
+            "scripter/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "scripter2",
+          "version": "1.0",
+          "filename": "scripter2-1.0-py3-none-any.whl",
+          "sha256": "ff1cbbb6ab9d8daf4e2ace93b4ffc63195ade73f4f959235b4e44726cb31ed1a",
+          "size": 1190,
+          "entry_points": {
+            "tool": "scripter2:main"
+          },
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "scripter2/__init__.py",
+              "size": 14,
+              "sha256": "68ff52ef64662eeb16ae296320d2bab5139bcd77bb861c2fe9e18be98f3adeae",
+              "text": "MARKER = 't1'\n"
+            }
+          ],
+          "destinations": {
+            "scripter2/__init__.py": "wheel-file",
+            "bin/tool": "console-script"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-103-shared-data-script-removal",
+      "title": "Shared .data/scripts file disappears when one provider is removed",
+      "description": "dataa 1.0 and datab 1.0 both ship .data/scripts/shared-tool; lock B removes dataa while datab remains.",
+      "tags": [
+        "failure",
+        "collision",
+        "script",
+        "removal"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "dataa",
+          "version": "1.0"
+        },
+        {
+          "name": "datab",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "datab",
+          "version": "1.0"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "uv",
+          "kind": "coowned-generated-script-deleted"
+        },
+        {
+          "installer": "pip",
+          "kind": "coowned-generated-script-deleted"
+        }
+      ],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [
+        {
+          "lock": "lock_a",
+          "path": "bin/shared-tool",
+          "owners": [
+            "dataa==1.0",
+            "datab==1.0"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "name": "dataa",
+          "version": "1.0",
+          "filename": "dataa-1.0-py3-none-any.whl",
+          "sha256": "83a6c3c9af218a8762a051d2503c650ed3932f05f950cb4a47daeb893be8c238",
+          "size": 1126,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "dataa-1.0.data/scripts/shared-tool",
+              "size": 17,
+              "sha256": "96d68d5048de839b8d6443131b2c6260086c5d3bbbb9095db85fe0d8847773b1",
+              "text": "#!/bin/sh\necho a\n"
+            },
+            {
+              "path": "dataa/__init__.py",
+              "size": 13,
+              "sha256": "9b757234b5179953477421c41645dab70dd9173506d003068522e5257a4fc5b4",
+              "text": "MARKER = 'a'\n"
+            }
+          ],
+          "destinations": {
+            "bin/shared-tool": "data-script",
+            "dataa/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "datab",
+          "version": "1.0",
+          "filename": "datab-1.0-py3-none-any.whl",
+          "sha256": "d5aff8ac9ea26a7db432db858b1174a95f6308b6d7e8ed1ae0f3785c5d916076",
+          "size": 1129,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "datab-1.0.data/scripts/shared-tool",
+              "size": 17,
+              "sha256": "e169a592383defe23dbbb9ee38a7984e87882707ea728f7b052c7b24d7dcee09",
+              "text": "#!/bin/sh\necho b\n"
+            },
+            {
+              "path": "datab/__init__.py",
+              "size": 13,
+              "sha256": "f791b39da4689208ee3f0e5141a0806bc06d2914c51a01e8526e0a5eae52109f",
+              "text": "MARKER = 'b'\n"
+            }
+          ],
+          "destinations": {
+            "bin/shared-tool": "data-script",
+            "datab/__init__.py": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-104-coowned-data-removal",
+      "title": "Minimal shared data file disappears when one owner is removed",
+      "description": "owner 1.0 and other 1.0 both ship shared/file.txt; lock B removes owner and keeps other. This is the smallest data-file reproducer.",
+      "tags": [
+        "failure",
+        "collision",
+        "data-file",
+        "minimal"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "owner",
+          "version": "1.0"
+        },
+        {
+          "name": "other",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "other",
+          "version": "1.0"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "uv",
+          "kind": "coowned-data-file-deleted"
+        },
+        {
+          "installer": "pip",
+          "kind": "coowned-data-file-deleted"
+        }
+      ],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [
+        {
+          "lock": "lock_a",
+          "path": "shared/file.txt",
+          "owners": [
+            "owner==1.0",
+            "other==1.0"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "name": "owner",
+          "version": "1.0",
+          "filename": "owner-1.0-py3-none-any.whl",
+          "sha256": "61e1e2ea905b3d604a625237e4324095fcfd05ba3b65ccc88a442fd7232a9a47",
+          "size": 1072,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "owner/__init__.py",
+              "size": 13,
+              "sha256": "a988bfd0793d62ac879a6632683ebdddccede22a267208d2cbd5a710df786e8d",
+              "text": "MARKER = 'o'\n"
+            },
+            {
+              "path": "shared/file.txt",
+              "size": 6,
+              "sha256": "f371121a2eaf1530434e679ba19d405c46fafcfc3880c75c224309a526a671f0",
+              "text": "owner\n"
+            }
+          ],
+          "destinations": {
+            "owner/__init__.py": "wheel-file",
+            "shared/file.txt": "wheel-file"
+          }
+        },
+        {
+          "name": "other",
+          "version": "1.0",
+          "filename": "other-1.0-py3-none-any.whl",
+          "sha256": "c244b9176d5cbdb9add048bf6fd6979354b8cdf2ae51108da5bc6c6df1263719",
+          "size": 1073,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "other/__init__.py",
+              "size": 13,
+              "sha256": "1759bc56c7ee2d84163bb9f0fefae33bba2199ddf60375e5cd1f8852f072d3c2",
+              "text": "MARKER = 't'\n"
+            },
+            {
+              "path": "shared/file.txt",
+              "size": 6,
+              "sha256": "7e4fa2eb8c7ac089739d5defc4489fad68a100d92082ca35c6b40a4524821f87",
+              "text": "other\n"
+            }
+          ],
+          "destinations": {
+            "other/__init__.py": "wheel-file",
+            "shared/file.txt": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-105-pip-record-u2028-upgrade",
+      "title": "pip RECORD split on U+2028 deletes an unrelated file during upgrade",
+      "description": "weird 1.0 contains pkg/a<U+2028>b.txt; victim 1.0 owns b.txt. Lock B upgrades weird to 2.0 without that file while victim stays. pip's uninstall splits the old RECORD row and deletes victim's b.txt.",
+      "tags": [
+        "failure",
+        "record-parsing",
+        "pip-only"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "weird",
+          "version": "1.0"
+        },
+        {
+          "name": "victim",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "weird",
+          "version": "2.0"
+        },
+        {
+          "name": "victim",
+          "version": "1.0"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "pip",
+          "kind": "pip-record-line-separator-split"
+        }
+      ],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [],
+      "wheels": [
+        {
+          "name": "weird",
+          "version": "1.0",
+          "filename": "weird-1.0-py3-none-any.whl",
+          "sha256": "3d0ef2a9740ccce89448d96dd2a6308c4523565207f7699a6bb92b303d8b688c",
+          "size": 1075,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "pkg/a b.txt",
+              "size": 10,
+              "sha256": "ccc8295349320cc28288919a22bfd685881ed93812c474a1c852ab40c33c4fd8",
+              "text": "weird-old\n"
+            },
+            {
+              "path": "weird/__init__.py",
+              "size": 14,
+              "sha256": "4c49dde3421f60332fcb40fed233590a29b760a96361d53b69aab75fb9dfc7fe",
+              "text": "MARKER = 'w1'\n"
+            }
+          ],
+          "destinations": {
+            "pkg/a b.txt": "wheel-file",
+            "weird/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "weird",
+          "version": "2.0",
+          "filename": "weird-2.0-py3-none-any.whl",
+          "sha256": "74a9253ebca84a3ff7052875234a19841076ac30f173d47340c7ddac34ccef88",
+          "size": 910,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "weird/__init__.py",
+              "size": 14,
+              "sha256": "3e930eccb396166158fcb4ad051ca8e03aa6177bef968b20607e7f6a346eb703",
+              "text": "MARKER = 'w2'\n"
+            }
+          ],
+          "destinations": {
+            "weird/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "victim",
+          "version": "1.0",
+          "filename": "victim-1.0-py3-none-any.whl",
+          "sha256": "ef93ac8d56306ffa303b56ffc16800995092bd88a8b0ac837b0444be7827874b",
+          "size": 1056,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "b.txt",
+              "size": 11,
+              "sha256": "1cc42e98e361aa3a5cacec08c80ecc9e91aad746bdc7fd8413b617ec67abac52",
+              "text": "victim-top\n"
+            },
+            {
+              "path": "victim/__init__.py",
+              "size": 13,
+              "sha256": "94ec887a1114ac2a8d302f06e43188e6cc2057123fd9334df298859a023a3c36",
+              "text": "MARKER = 'v'\n"
+            }
+          ],
+          "destinations": {
+            "b.txt": "wheel-file",
+            "victim/__init__.py": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "ws-106-pip-phantom-record-upgrade",
+      "title": "pip phantom RECORD row deletes another package's file during upgrade",
+      "description": "phantom 1.0 ships a RECORD-only row for victim_file.txt (not in the wheel archive); victim10 1.0 actually installs victim_file.txt. Upgrading phantom to 2.0 makes pip uninstall 1.0 and delete the victim's file.",
+      "tags": [
+        "failure",
+        "record-parsing",
+        "pip-only"
+      ],
+      "kind": "synthetic",
+      "lock_a": [
+        {
+          "name": "victim10",
+          "version": "1.0"
+        },
+        {
+          "name": "phantom",
+          "version": "1.0"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "victim10",
+          "version": "1.0"
+        },
+        {
+          "name": "phantom",
+          "version": "2.0"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "pip",
+          "kind": "pip-phantom-record-entry"
+        }
+      ],
+      "real_tier": null,
+      "real_wheels": [],
+      "collisions": [],
+      "wheels": [
+        {
+          "name": "victim10",
+          "version": "1.0",
+          "filename": "victim10-1.0-py3-none-any.whl",
+          "sha256": "ad14edca2d0929e32f44542c49e3b723ac1d8898b58cc77b668190e7898bc971",
+          "size": 1102,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "victim10/__init__.py",
+              "size": 13,
+              "sha256": "94ec887a1114ac2a8d302f06e43188e6cc2057123fd9334df298859a023a3c36",
+              "text": "MARKER = 'v'\n"
+            },
+            {
+              "path": "victim_file.txt",
+              "size": 12,
+              "sha256": "5cae36adfc3b06ed0a78319ceb4131bddb9ed601eed6eda0ea6006532dde8785",
+              "text": "victim-data\n"
+            }
+          ],
+          "destinations": {
+            "victim10/__init__.py": "wheel-file",
+            "victim_file.txt": "wheel-file"
+          }
+        },
+        {
+          "name": "phantom",
+          "version": "1.0",
+          "filename": "phantom-1.0-py3-none-any.whl",
+          "sha256": "906b1dcdb8977a66130e4fcdec6206ca757771265e625080622328b4b3b84c2e",
+          "size": 943,
+          "entry_points": {},
+          "record_extra_rows": [
+            "victim_file.txt,,"
+          ],
+          "files": [
+            {
+              "path": "phantom/__init__.py",
+              "size": 14,
+              "sha256": "0c5db0b868c2d03ef3a09c03d5df2d5974a7f62ded3944da640d6eee617368d3",
+              "text": "MARKER = 'p1'\n"
+            }
+          ],
+          "destinations": {
+            "phantom/__init__.py": "wheel-file"
+          }
+        },
+        {
+          "name": "phantom",
+          "version": "2.0",
+          "filename": "phantom-2.0-py3-none-any.whl",
+          "sha256": "f44f878f92a8495aa7e0d9c99a92c0a3387744f0d5ba5bf9f77a5e971a73a6b1",
+          "size": 927,
+          "entry_points": {},
+          "record_extra_rows": [],
+          "files": [
+            {
+              "path": "phantom/__init__.py",
+              "size": 14,
+              "sha256": "3527c0d6802e535bc980151697633399c97ff85b6a15ad6d91ebda95eab688db",
+              "text": "MARKER = 'p2'\n"
+            }
+          ],
+          "destinations": {
+            "phantom/__init__.py": "wheel-file"
+          }
+        }
+      ],
+      "real_wheel_manifest": []
+    },
+    {
+      "id": "real-201-pyjwt-legacy-jwt-remove",
+      "title": "Real PyJWT files disappear when legacy jwt distribution is removed",
+      "description": "PyJWT 2.15.1 and legacy jwt 1.4.0 share jwt/__init__.py, jwt/exceptions.py, jwt/py.typed and jwt/utils.py. Lock B removes the legacy jwt distribution while keeping PyJWT and its crypto dependencies.",
+      "tags": [
+        "failure",
+        "real-wheel",
+        "collision",
+        "data-file"
+      ],
+      "kind": "real",
+      "lock_a": [
+        {
+          "name": "PyJWT",
+          "version": "2.15.1"
+        },
+        {
+          "name": "jwt",
+          "version": "1.4.0"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "PyJWT",
+          "version": "2.15.1"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12"
+        }
+      ],
+      "expected_failures": [
+        {
+          "installer": "uv",
+          "kind": "coowned-data-file-deleted"
+        },
+        {
+          "installer": "pip",
+          "kind": "coowned-data-file-deleted"
+        }
+      ],
+      "real_tier": "small",
+      "real_wheels": [
+        "pyjwt-2.15.1-py3-none-any.whl",
+        "jwt-1.4.0-py3-none-any.whl",
+        "cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "pycparser-3.12-py3-none-any.whl"
+      ],
+      "collisions": [],
+      "wheels": [],
+      "real_wheel_manifest": [
+        {
+          "filename": "pyjwt-2.15.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
+          "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+          "size": 33860,
+          "tier": "small"
+        },
+        {
+          "filename": "jwt-1.4.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b9/80/34e3fae850adb0b7b8b9b1cf02b2d975fcb68e0e8eb7d56d6b4fc23f7433/jwt-1.4.0-py3-none-any.whl",
+          "sha256": "7560a7f1de4f90de94ac645ee0303ac60c95b9e08e058fb69f6c330f71d71b11",
+          "size": 18248,
+          "tier": "small"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/58/f5/f32332f6ed7c4938c234a69c8a67bb6392fc9923374a7ebc05a405f96d4b/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9",
+          "size": 4884956,
+          "tier": "small"
+        },
+        {
+          "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b1/db/dceb9dd5b231e1da801793f8acc9f3c52a7e1afe40bb1aae37e02b0faad5/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+          "size": 221822,
+          "tier": "small"
+        },
+        {
+          "filename": "pycparser-3.12-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+          "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+          "size": 62600,
+          "tier": "small"
+        }
+      ]
+    },
+    {
+      "id": "real-202-pyjwt-upgrade",
+      "title": "Real PyJWT 1.7.1 -> 2.15.1 upgrade stays equivalent",
+      "description": "Single-distribution real wheel upgrade with removed, changed and added jwt files; fresh 2.15.1 and upgraded 1.7.1 -> 2.15.1 match.",
+      "tags": [
+        "control",
+        "real-wheel",
+        "upgrade"
+      ],
+      "kind": "real",
+      "lock_a": [
+        {
+          "name": "PyJWT",
+          "version": "1.7.1"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "PyJWT",
+          "version": "2.15.1"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": "small",
+      "real_wheels": [
+        "PyJWT-1.7.1-py2.py3-none-any.whl",
+        "pyjwt-2.15.1-py3-none-any.whl"
+      ],
+      "collisions": [],
+      "wheels": [],
+      "real_wheel_manifest": [
+        {
+          "filename": "PyJWT-1.7.1-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/87/8b/6a9f14b5f781697e51259d81657e6048fd31a113229cf346880bb7545565/PyJWT-1.7.1-py2.py3-none-any.whl",
+          "sha256": "5c6eca3c2940464d106b99ba83b00c6add741c9becaec087fb7ccdefea71350e",
+          "size": 18928,
+          "tier": "small"
+        },
+        {
+          "filename": "pyjwt-2.15.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
+          "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+          "size": 33860,
+          "tier": "small"
+        }
+      ]
+    },
+    {
+      "id": "real-203-opencv-variant-switch",
+      "title": "Real OpenCV Python -> headless variant switch stays equivalent",
+      "description": "opencv-python 5.1.0.95 + numpy 2.5.5 is replaced by opencv-python-headless 5.1.0.95 + the same numpy; fresh headless and incremental switch match file-for-file.",
+      "tags": [
+        "control",
+        "real-wheel",
+        "collision",
+        "variant-switch"
+      ],
+      "kind": "real",
+      "lock_a": [
+        {
+          "name": "opencv-python",
+          "version": "5.1.0.95"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5"
+        }
+      ],
+      "lock_b": [
+        {
+          "name": "opencv-python-headless",
+          "version": "5.1.0.95"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5"
+        }
+      ],
+      "expected_failures": [],
+      "real_tier": "opencv",
+      "real_wheels": [
+        "opencv_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      ],
+      "collisions": [],
+      "wheels": [],
+      "real_wheel_manifest": [
+        {
+          "filename": "opencv_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/69/b5/d55ad2e38fafe028c21639fa750ddcfdee29eaa047c3638e2e71741a6cda/opencv_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "63ad2b9e34c8ee4acde30fd93a162bc91f53480273f595667fedb5bb65ce6069",
+          "size": 72328047,
+          "tier": "opencv"
+        },
+        {
+          "filename": "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/37/63/6f18cf6b25aca818c5432317f9c9db3ee87d9f03d576d1e5953910429be3/opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "93cc83677f07791a9d3284bb6b9bbf7c2ffcca05aabcee239e68ca4abaf50aa1",
+          "size": 57719058,
+          "tier": "opencv"
+        },
+        {
+          "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+          "size": 15822582,
+          "tier": "opencv"
+        }
+      ]
+    }
+  ],
+  "skipped_real_fixtures": []
+}

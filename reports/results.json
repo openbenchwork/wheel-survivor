@@ -1,0 +1,4616 @@
+{
+  "generated_at": "2026-12-27T09:32:06.956917+00:00",
+  "project": "wheel-survivor",
+  "version": "0.1.0",
+  "environment": {
+    "project": "wheel-survivor",
+    "version": "0.1.0",
+    "python": "3.12.13",
+    "python_requirement": "3.12",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu": "Intel(R) Core(TM) Ultra 5 235T",
+    "uv": {
+      "pinned": "0.11.32",
+      "detected": "0.11.32",
+      "available": true
+    },
+    "pip": {
+      "pinned": "26.3.1",
+      "detected": "26.3.1",
+      "available": true
+    },
+    "venv_creator": "uv venv --seed --python 3.12",
+    "allow_blocked_installers": []
+  },
+  "settings": {
+    "real_mode": "all",
+    "installers": [
+      "uv",
+      "pip"
+    ],
+    "python_requirement": "3.12"
+  },
+  "summary": {
+    "fixtures": 14,
+    "synthetic_fixtures": 11,
+    "real_fixtures": 3,
+    "skipped_real_fixtures": 0,
+    "installers": [
+      "uv",
+      "pip"
+    ],
+    "expected_transition_count": 28,
+    "completed_transition_count": 28,
+    "transitions": 28,
+    "equivalent_transitions": 16,
+    "transition_failures": 12,
+    "harness_errors": 0,
+    "by_status": {
+      "equivalent": 16,
+      "transition_failure": 12,
+      "harness_error": 0
+    },
+    "by_installer": {
+      "uv": {
+        "equivalent": 9,
+        "transition_failure": 5,
+        "harness_error": 0
+      },
+      "pip": {
+        "equivalent": 7,
+        "transition_failure": 7,
+        "harness_error": 0
+      }
+    },
+    "clean_fixtures": 7,
+    "clean_transitions": 14,
+    "clean_fixtures_equivalent": true,
+    "failure_fixtures": 7,
+    "expected_failure_pairs_total": 12,
+    "expected_failure_pairs_observed": 12,
+    "missing_expected_failures": 0,
+    "unexpected_failures": 0,
+    "undeclared_expected_kinds": 0,
+    "failure_kinds_declared": 4,
+    "failure_kinds_verified": 4,
+    "failure_kinds_unverified_ids": [],
+    "observed_failure_kind_transitions": 12,
+    "total_duration_s": 26.421
+  },
+  "criteria": {
+    "all_installers_available": true,
+    "pinned_installer_versions": true,
+    "detected_installer_versions": {
+      "uv": "0.11.32",
+      "pip": "26.3.1"
+    },
+    "pinned_versions_expected": {
+      "uv": "0.11.32",
+      "pip": "26.3.1"
+    },
+    "all_installers_exercised": true,
+    "all_requested_fixtures_executed": true,
+    "clean_fixtures_equivalent": true,
+    "all_expected_failures_observed": true,
+    "no_unexpected_failures": true,
+    "all_declared_failure_kinds_verified": true,
+    "at_least_three_distinct_failure_kinds": true,
+    "no_harness_errors": true,
+    "fixtures": 14,
+    "transitions": 28,
+    "success": true
+  },
+  "proposal": {
+    "three_distinct_transition_failures": {
+      "met": true,
+      "verified_kinds": 4,
+      "verified_kind_ids": [
+        "coowned-data-file-deleted",
+        "coowned-generated-script-deleted",
+        "pip-record-line-separator-split",
+        "pip-phantom-record-entry"
+      ],
+      "detail": "4 declared failure kinds verified by reproduced fresh-vs-incremental snapshots."
+    },
+    "minimized_upstream_ready_fixtures": {
+      "met": true,
+      "detail": "Synthetic fixtures have tiny deterministic wheels and can be materialized with `wheel-survivor materialize <fixture-id>`.",
+      "fixtures": [
+        {
+          "kind_id": "coowned-data-file-deleted",
+          "representative_fixture": "ws-104-coowned-data-removal",
+          "synthetic_minimal": true
+        },
+        {
+          "kind_id": "coowned-generated-script-deleted",
+          "representative_fixture": "ws-102-shared-console-script-upgrade",
+          "synthetic_minimal": true
+        },
+        {
+          "kind_id": "pip-record-line-separator-split",
+          "representative_fixture": "ws-105-pip-record-u2028-upgrade",
+          "synthetic_minimal": true
+        },
+        {
+          "kind_id": "pip-phantom-record-entry",
+          "representative_fixture": "ws-106-pip-phantom-record-upgrade",
+          "synthetic_minimal": true
+        }
+      ]
+    },
+    "success": true,
+    "kill_criterion_100_collision_transitions": {
+      "evaluated": true,
+      "triggered": false,
+      "completed_transitions": 120,
+      "transition_failures": 102,
+      "detail": "Not triggered: one or more transition failures were observed."
+    }
+  },
+  "transitions": [
+    {
+      "fixture_id": "ws-001-benign-upgrade",
+      "title": "Single-package upgrade replaces files and console script",
+      "tags": [
+        "control",
+        "upgrade"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 544,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "3704217ffc45ea6d840c9001cea90e311957a11adc44928245e208c1d638814e"
+      },
+      "incremental": {
+        "counts": {
+          "files": 544,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "3704217ffc45ea6d840c9001cea90e311957a11adc44928245e208c1d638814e"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-001-benign-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-001-benign-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.072
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-001-benign-upgrade/uv/venv\nResolved 1 package in 0.45ms\nInstalled 1 package in 2ms\n + benign==2.0\n",
+          "duration_s": 0.015
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-001-benign-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-001-benign-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-001-benign-upgrade/uv/venv\nResolved 1 package in 0.45ms\nInstalled 1 package in 3ms\n + benign==1.0\n",
+          "duration_s": 0.018
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-001-benign-upgrade/uv/venv\nResolved 1 package in 0.50ms\nUninstalled 1 package in 0.23ms\nInstalled 1 package in 2ms\n - benign==1.0\n + benign==2.0\n",
+          "duration_s": 0.018
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.238
+    },
+    {
+      "fixture_id": "ws-001-benign-upgrade",
+      "title": "Single-package upgrade replaces files and console script",
+      "tags": [
+        "control",
+        "upgrade"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 542,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "f1c6bbc757b77c017cf668ccba1f0f7ee8c51d021aa0570097434c44d5d6ce65"
+      },
+      "incremental": {
+        "counts": {
+          "files": 542,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "f1c6bbc757b77c017cf668ccba1f0f7ee8c51d021aa0570097434c44d5d6ce65"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-001-benign-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-001-benign-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-001-benign-upgrade/wheelhouse/benign-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-001-benign-upgrade/lockB.txt (line 1))\nInstalling collected packages: benign\nSuccessfully installed benign-2.0\n",
+          "stderr": "",
+          "duration_s": 0.397
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-001-benign-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-001-benign-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.029
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-001-benign-upgrade/wheelhouse/benign-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-001-benign-upgrade/lockA.txt (line 1))\nInstalling collected packages: benign\nSuccessfully installed benign-1.0\n",
+          "stderr": "",
+          "duration_s": 0.402
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-001-benign-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-001-benign-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-001-benign-upgrade/wheelhouse/benign-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-001-benign-upgrade/lockB.txt (line 1))\nInstalling collected packages: benign\n  Attempting uninstall: benign\n    Found existing installation: benign 1.0\n    Uninstalling benign-1.0:\n      Successfully uninstalled benign-1.0\nSuccessfully installed benign-2.0\n",
+          "stderr": "",
+          "duration_s": 0.402
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.437
+    },
+    {
+      "fixture_id": "ws-002-benign-replace-package",
+      "title": "Replace one distribution with a differently named distribution",
+      "tags": [
+        "control",
+        "replace"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 542,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "44bf557b1149a14dd13518cd2e4f2e46c618a88914add3307df835d1caa86b2d"
+      },
+      "incremental": {
+        "counts": {
+          "files": 542,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "44bf557b1149a14dd13518cd2e4f2e46c618a88914add3307df835d1caa86b2d"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-002-benign-replace-package/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-002-benign-replace-package/uv/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-002-benign-replace-package/uv/venv\nResolved 1 package in 0.73ms\nInstalled 1 package in 2ms\n + newpkg==1.0\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-002-benign-replace-package/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-002-benign-replace-package/uv/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-002-benign-replace-package/uv/venv\nResolved 1 package in 0.89ms\nInstalled 1 package in 1ms\n + oldpkg==1.0\n",
+          "duration_s": 0.02
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-002-benign-replace-package/uv/venv\nResolved 1 package in 0.42ms\nUninstalled 1 package in 0.19ms\nInstalled 1 package in 1ms\n + newpkg==1.0\n - oldpkg==1.0\n",
+          "duration_s": 0.023
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.207
+    },
+    {
+      "fixture_id": "ws-002-benign-replace-package",
+      "title": "Replace one distribution with a differently named distribution",
+      "tags": [
+        "control",
+        "replace"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 540,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "02f38cc40630169f600687295c243e66f73ce73c0569a1ff7984549ff89bc8a3"
+      },
+      "incremental": {
+        "counts": {
+          "files": 540,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "02f38cc40630169f600687295c243e66f73ce73c0569a1ff7984549ff89bc8a3"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-002-benign-replace-package/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-002-benign-replace-package/pip/venv/bin/activate\n",
+          "duration_s": 0.034
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-002-benign-replace-package/wheelhouse/newpkg-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-002-benign-replace-package/lockB.txt (line 1))\nInstalling collected packages: newpkg\nSuccessfully installed newpkg-1.0\n",
+          "stderr": "",
+          "duration_s": 0.401
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-002-benign-replace-package/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-002-benign-replace-package/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-002-benign-replace-package/wheelhouse/oldpkg-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-002-benign-replace-package/lockA.txt (line 1))\nInstalling collected packages: oldpkg\nSuccessfully installed oldpkg-1.0\n",
+          "stderr": "",
+          "duration_s": 0.399
+        },
+        {
+          "stage": "incremental_sync_b_uninstall_removed",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "uninstall",
+            "-y",
+            "--disable-pip-version-check",
+            "--no-input",
+            "oldpkg"
+          ],
+          "returncode": 0,
+          "stdout": "Found existing installation: oldpkg 1.0\nUninstalling oldpkg-1.0:\n  Successfully uninstalled oldpkg-1.0\n",
+          "stderr": "",
+          "duration_s": 0.312
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-002-benign-replace-package/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-002-benign-replace-package/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-002-benign-replace-package/wheelhouse/newpkg-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-002-benign-replace-package/lockB.txt (line 1))\nInstalling collected packages: newpkg\nSuccessfully installed newpkg-1.0\n",
+          "stderr": "",
+          "duration_s": 0.397
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.635
+    },
+    {
+      "fixture_id": "ws-003-benign-data-script-update",
+      "title": "Upgrade updates a .data/scripts file",
+      "tags": [
+        "control",
+        "upgrade",
+        "script"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 541,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "9f55f34c341bfc865cb69c3c9345c9d7f825d950426d4232ba075e1097bb1d31"
+      },
+      "incremental": {
+        "counts": {
+          "files": 541,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "9f55f34c341bfc865cb69c3c9345c9d7f825d950426d4232ba075e1097bb1d31"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv/bin/activate\n",
+          "duration_s": 0.027
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv\nResolved 1 package in 0.72ms\nInstalled 1 package in 2ms\n + datascript==2.0\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv/bin/activate\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv\nResolved 1 package in 0.72ms\nInstalled 1 package in 1ms\n + datascript==1.0\n",
+          "duration_s": 0.017
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-003-benign-data-script-update/uv/venv\nResolved 1 package in 0.66ms\nUninstalled 1 package in 0.27ms\nInstalled 1 package in 1ms\n - datascript==1.0\n + datascript==2.0\n",
+          "duration_s": 0.021
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.19
+    },
+    {
+      "fixture_id": "ws-003-benign-data-script-update",
+      "title": "Upgrade updates a .data/scripts file",
+      "tags": [
+        "control",
+        "upgrade",
+        "script"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 539,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "f67c06c8a490257c20749ac2a5204b0fb559ac93cf2ee8c875daaa82efae54e7"
+      },
+      "incremental": {
+        "counts": {
+          "files": 539,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "f67c06c8a490257c20749ac2a5204b0fb559ac93cf2ee8c875daaa82efae54e7"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-003-benign-data-script-update/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-003-benign-data-script-update/pip/venv/bin/activate\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-003-benign-data-script-update/wheelhouse/datascript-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-003-benign-data-script-update/lockB.txt (line 1))\nInstalling collected packages: datascript\nSuccessfully installed datascript-2.0\n",
+          "stderr": "",
+          "duration_s": 0.405
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-003-benign-data-script-update/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-003-benign-data-script-update/pip/venv/bin/activate\n",
+          "duration_s": 0.028
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-003-benign-data-script-update/wheelhouse/datascript-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-003-benign-data-script-update/lockA.txt (line 1))\nInstalling collected packages: datascript\nSuccessfully installed datascript-1.0\n",
+          "stderr": "",
+          "duration_s": 0.401
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-003-benign-data-script-update/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-003-benign-data-script-update/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-003-benign-data-script-update/wheelhouse/datascript-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-003-benign-data-script-update/lockB.txt (line 1))\nInstalling collected packages: datascript\n  Attempting uninstall: datascript\n    Found existing installation: datascript 1.0\n    Uninstalling datascript-1.0:\n      Successfully uninstalled datascript-1.0\nSuccessfully installed datascript-2.0\n",
+          "stderr": "",
+          "duration_s": 0.4
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.322
+    },
+    {
+      "fixture_id": "ws-004-benign-handoff-shared-file",
+      "title": "Remove old owner and upgrade another package to supply its path",
+      "tags": [
+        "control",
+        "collision",
+        "handoff"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 541,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "e42a95982660c98a21ea57490c1b804091a27a3da5c37aeace91d66c06173e7d"
+      },
+      "incremental": {
+        "counts": {
+          "files": 541,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "e42a95982660c98a21ea57490c1b804091a27a3da5c37aeace91d66c06173e7d"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv\nResolved 1 package in 0.39ms\nInstalled 1 package in 1ms\n + join==2.0\n",
+          "duration_s": 0.013
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv\nResolved 2 packages in 0.51ms\nInstalled 2 packages in 1ms\n + join==1.0\n + leave==1.0\n",
+          "duration_s": 0.018
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/uv/venv\nResolved 1 package in 0.39ms\nUninstalled 2 packages in 0.31ms\nInstalled 1 package in 1ms\n - join==1.0\n + join==2.0\n - leave==1.0\n",
+          "duration_s": 0.016
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.166
+    },
+    {
+      "fixture_id": "ws-004-benign-handoff-shared-file",
+      "title": "Remove old owner and upgrade another package to supply its path",
+      "tags": [
+        "control",
+        "collision",
+        "handoff"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 539,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "9a949f15ea1a218e45204b35905ec49ab9d64f81ef790c5bb9d0255fbf316268"
+      },
+      "incremental": {
+        "counts": {
+          "files": 539,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "9a949f15ea1a218e45204b35905ec49ab9d64f81ef790c5bb9d0255fbf316268"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-004-benign-handoff-shared-file/pip/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse/join-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockB.txt (line 1))\nInstalling collected packages: join\nSuccessfully installed join-2.0\n",
+          "stderr": "",
+          "duration_s": 0.399
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-004-benign-handoff-shared-file/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-004-benign-handoff-shared-file/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse/join-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse/leave-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockA.txt (line 2))\nInstalling collected packages: leave, join\n\nSuccessfully installed join-1.0 leave-1.0\n",
+          "stderr": "",
+          "duration_s": 0.406
+        },
+        {
+          "stage": "incremental_sync_b_uninstall_removed",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "uninstall",
+            "-y",
+            "--disable-pip-version-check",
+            "--no-input",
+            "leave"
+          ],
+          "returncode": 0,
+          "stdout": "Found existing installation: leave 1.0\nUninstalling leave-1.0:\n  Successfully uninstalled leave-1.0\n",
+          "stderr": "",
+          "duration_s": 0.312
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-004-benign-handoff-shared-file/wheelhouse/join-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-004-benign-handoff-shared-file/lockB.txt (line 1))\nInstalling collected packages: join\n  Attempting uninstall: join\n    Found existing installation: join 1.0\n    Uninstalling join-1.0:\n      Successfully uninstalled join-1.0\nSuccessfully installed join-2.0\n",
+          "stderr": "",
+          "duration_s": 0.395
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.629
+    },
+    {
+      "fixture_id": "ws-005-benign-remove-all-shared-owners",
+      "title": "Upgrade removes every owner of a shared path",
+      "tags": [
+        "control",
+        "collision",
+        "upgrade"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 547,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "0146ec2115f014941069ed48e62577bf805263e425f644aedca979f7df139f51"
+      },
+      "incremental": {
+        "counts": {
+          "files": 547,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "0146ec2115f014941069ed48e62577bf805263e425f644aedca979f7df139f51"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv\nResolved 2 packages in 0.90ms\nInstalled 2 packages in 2ms\n + alpha==2.0\n + beta==2.0\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv/bin/activate\n",
+          "duration_s": 0.02
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv\nResolved 2 packages in 0.50ms\nInstalled 2 packages in 1ms\n + alpha==1.0\n + beta==1.0\n",
+          "duration_s": 0.014
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/uv/venv\nResolved 2 packages in 0.41ms\nUninstalled 2 packages in 0.34ms\nInstalled 2 packages in 1ms\n - alpha==1.0\n + alpha==2.0\n - beta==1.0\n + beta==2.0\n",
+          "duration_s": 0.016
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.178
+    },
+    {
+      "fixture_id": "ws-005-benign-remove-all-shared-owners",
+      "title": "Upgrade removes every owner of a shared path",
+      "tags": [
+        "control",
+        "collision",
+        "upgrade"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 544,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "bb7ed78e91d4f97f9472c23a94458bd461a123c7cdc26108e1c9c2aa70a88c90"
+      },
+      "incremental": {
+        "counts": {
+          "files": 544,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "bb7ed78e91d4f97f9472c23a94458bd461a123c7cdc26108e1c9c2aa70a88c90"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/pip/venv/bin/activate\n",
+          "duration_s": 0.02
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse/alpha-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse/beta-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt (line 2))\nInstalling collected packages: beta, alpha\n\nSuccessfully installed alpha-2.0 beta-2.0\n",
+          "stderr": "",
+          "duration_s": 0.405
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-005-benign-remove-all-shared-owners/pip/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse/alpha-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse/beta-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockA.txt (line 2))\nInstalling collected packages: beta, alpha\n\nSuccessfully installed alpha-1.0 beta-1.0\n",
+          "stderr": "",
+          "duration_s": 0.406
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse/alpha-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-005-benign-remove-all-shared-owners/wheelhouse/beta-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-005-benign-remove-all-shared-owners/lockB.txt (line 2))\nInstalling collected packages: beta, alpha\n  Attempting uninstall: beta\n    Found existing installation: beta 1.0\n    Uninstalling beta-1.0:\n      Successfully uninstalled beta-1.0\n  Attempting uninstall: alpha\n    Found existing installation: alpha 1.0\n    Uninstalling alpha-1.0:\n      Successfully uninstalled alpha-1.0\n\nSuccessfully installed alpha-2.0 beta-2.0\n",
+          "stderr": "",
+          "duration_s": 0.405
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.33
+    },
+    {
+      "fixture_id": "ws-101-coowned-data-upgrade",
+      "title": "Shared data file disappears when one owner upgrades and drops it",
+      "tags": [
+        "failure",
+        "collision",
+        "data-file"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-data-file-deleted",
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 548,
+          "symlinks": 4,
+          "directories": 87
+        },
+        "digest": "0868d9657423cc0e74489d7a2694da11b3bc6f67bc796f333530b14c8a554eef"
+      },
+      "incremental": {
+        "counts": {
+          "files": 547,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "1746bc4bd9cb900495199e9fb1131cf15b4e44f293f9059523a0d74651243d40"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/shared/data.txt",
+            "size": 8,
+            "sha256": "4e0d29f86a6845176283023ee2eff5b740aaaf69d71adbe5b4aee99eb43e5876",
+            "mode": "0o664",
+            "text": "beta-v1\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv\nResolved 2 packages in 0.50ms\nInstalled 2 packages in 1ms\n + alpha==2.0\n + beta==1.0\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.028
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv\nResolved 2 packages in 0.63ms\nInstalled 2 packages in 1ms\n + alpha==1.0\n + beta==1.0\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-101-coowned-data-upgrade/uv/venv\nResolved 2 packages in 0.46ms\nUninstalled 1 package in 0.22ms\nInstalled 1 package in 1ms\n - alpha==1.0\n + alpha==2.0\n",
+          "duration_s": 0.019
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.191
+    },
+    {
+      "fixture_id": "ws-101-coowned-data-upgrade",
+      "title": "Shared data file disappears when one owner upgrades and drops it",
+      "tags": [
+        "failure",
+        "collision",
+        "data-file"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-data-file-deleted",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 545,
+          "symlinks": 4,
+          "directories": 87
+        },
+        "digest": "39fbc8b378a506b405965457295ddff28da80a4018638b8dce33bd0f1822bb97"
+      },
+      "incremental": {
+        "counts": {
+          "files": 544,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "fc59d1402de0424e095a492980972f943f53d9ebb81a1c9f575fe7758dd45003"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/shared/data.txt",
+            "size": 8,
+            "sha256": "4e0d29f86a6845176283023ee2eff5b740aaaf69d71adbe5b4aee99eb43e5876",
+            "mode": "0o664",
+            "text": "beta-v1\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-101-coowned-data-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-101-coowned-data-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.029
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse/alpha-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse/beta-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt (line 2))\nInstalling collected packages: beta, alpha\n\nSuccessfully installed alpha-2.0 beta-1.0\n",
+          "stderr": "",
+          "duration_s": 0.403
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-101-coowned-data-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-101-coowned-data-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse/alpha-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse/beta-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockA.txt (line 2))\nInstalling collected packages: beta, alpha\n\nSuccessfully installed alpha-1.0 beta-1.0\n",
+          "stderr": "",
+          "duration_s": 0.399
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-101-coowned-data-upgrade/wheelhouse/alpha-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt (line 1))\nRequirement already satisfied: beta==1.0 in ./.runtime/work/venvs/ws-101-coowned-data-upgrade/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/ws-101-coowned-data-upgrade/lockB.txt (line 2)) (1.0)\nInstalling collected packages: alpha\n  Attempting uninstall: alpha\n    Found existing installation: alpha 1.0\n    Uninstalling alpha-1.0:\n      Successfully uninstalled alpha-1.0\nSuccessfully installed alpha-2.0\n",
+          "stderr": "",
+          "duration_s": 0.399
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.322
+    },
+    {
+      "fixture_id": "ws-102-shared-console-script-upgrade",
+      "title": "Shared console script disappears when one provider drops its entry point",
+      "tags": [
+        "failure",
+        "collision",
+        "script"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-generated-script-deleted",
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 549,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "440e50a7bf8b799581de2ebab6b99222b777a2db8ee8b0ec20c7e550ae412b24"
+      },
+      "incremental": {
+        "counts": {
+          "files": 548,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "91bf69bb1ba0d3a4d5405f3140724a2064f0e4906653ef5ed8c09ded1f57c6b1"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "bin/tool",
+            "size": 395,
+            "sha256": "9849f78a3f8fa0469cc88ec6d2988e271e9880b94ab826d189d04fc7780366e4",
+            "mode": "0o775",
+            "text": "#!<VENV>/bin/python\n# -*- coding: utf-8 -*-\nimport sys\nfrom scripter2 import main\nif __name__ == \"__main__\":\n    if sys.argv[0].endswith(\"-script.pyw\"):\n        sys.argv[0] = sys.argv[0][:-11]\n    elif sys.argv[0].endswith(\".exe\"):\n        sys.argv[0] = sys.argv[0][:-4]\n    sys.exit(main())\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv\nResolved 2 packages in 0.70ms\nInstalled 2 packages in 3ms\n + scripter==2.0\n + scripter2==1.0\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.028
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv\nResolved 2 packages in 0.44ms\nInstalled 2 packages in 2ms\n + scripter==1.0\n + scripter2==1.0\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/uv/venv\nResolved 2 packages in 0.45ms\nUninstalled 1 package in 0.36ms\nInstalled 1 package in 1ms\n - scripter==1.0\n + scripter==2.0\n",
+          "duration_s": 0.014
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.195
+    },
+    {
+      "fixture_id": "ws-102-shared-console-script-upgrade",
+      "title": "Shared console script disappears when one provider drops its entry point",
+      "tags": [
+        "failure",
+        "collision",
+        "script"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-generated-script-deleted",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 546,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "4f7f6ee64b0487721d15b9cde91bef62ae21556dbcdc65484d82fe660230b4f0"
+      },
+      "incremental": {
+        "counts": {
+          "files": 545,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "1532394f838d4b5669787f01e1d411c6305b269a604e22df2bf809e73f32f9ea"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "bin/tool",
+            "size": 261,
+            "sha256": "79d4fb81636973da6b5544d980bbd935a17ecddbe893253752a36804997e7181",
+            "mode": "0o775",
+            "text": "#!<VENV>/bin/python\nimport sys\nfrom scripter2 import main\nif __name__ == '__main__':\n    sys.argv[0] = sys.argv[0].removesuffix('.exe')\n    sys.exit(main())\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-102-shared-console-script-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse/scripter-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse/scripter2-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt (line 2))\nInstalling collected packages: scripter2, scripter\n\nSuccessfully installed scripter-2.0 scripter2-1.0\n",
+          "stderr": "",
+          "duration_s": 0.406
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-102-shared-console-script-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-102-shared-console-script-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse/scripter-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse/scripter2-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockA.txt (line 2))\nInstalling collected packages: scripter2, scripter\n\nSuccessfully installed scripter-1.0 scripter2-1.0\n",
+          "stderr": "",
+          "duration_s": 0.406
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-102-shared-console-script-upgrade/wheelhouse/scripter-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt (line 1))\nRequirement already satisfied: scripter2==1.0 in ./.runtime/work/venvs/ws-102-shared-console-script-upgrade/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/ws-102-shared-console-script-upgrade/lockB.txt (line 2)) (1.0)\nInstalling collected packages: scripter\n  Attempting uninstall: scripter\n    Found existing installation: scripter 1.0\n    Uninstalling scripter-1.0:\n      Successfully uninstalled scripter-1.0\nSuccessfully installed scripter-2.0\n",
+          "stderr": "",
+          "duration_s": 0.401
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.328
+    },
+    {
+      "fixture_id": "ws-103-shared-data-script-removal",
+      "title": "Shared .data/scripts file disappears when one provider is removed",
+      "tags": [
+        "failure",
+        "collision",
+        "script",
+        "removal"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-generated-script-deleted",
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 541,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "ef581c2cc80304fb7dbf40aa3464e27877be1f5e738516149048367b22541781"
+      },
+      "incremental": {
+        "counts": {
+          "files": 540,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "5e6c24d8447783b3be80b0bd68b0ce2924de5326cb34b48a86adef9bef5760b2"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "bin/shared-tool",
+            "size": 17,
+            "sha256": "e169a592383defe23dbbb9ee38a7984e87882707ea728f7b052c7b24d7dcee09",
+            "mode": "0o775",
+            "text": "#!/bin/sh\necho b\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv\nResolved 1 package in 0.66ms\nInstalled 1 package in 1ms\n + datab==1.0\n",
+          "duration_s": 0.014
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv/bin/activate\n",
+          "duration_s": 0.02
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv\nResolved 2 packages in 0.44ms\nInstalled 2 packages in 1ms\n + dataa==1.0\n + datab==1.0\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-103-shared-data-script-removal/uv/venv\nResolved 1 package in 0.60ms\nUninstalled 1 package in 0.29ms\n - dataa==1.0\n",
+          "duration_s": 0.021
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.174
+    },
+    {
+      "fixture_id": "ws-103-shared-data-script-removal",
+      "title": "Shared .data/scripts file disappears when one provider is removed",
+      "tags": [
+        "failure",
+        "collision",
+        "script",
+        "removal"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-generated-script-deleted",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 539,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "ab05d1595d6fc46c4d305e5a98ecf59b2f0ba0130ddd594e6419b42f9a0db383"
+      },
+      "incremental": {
+        "counts": {
+          "files": 538,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "ce65e3621f21e29186ec4442a0ab4b8cf63ca2357ae2936cd7397333a0302fcd"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "bin/shared-tool",
+            "size": 17,
+            "sha256": "e169a592383defe23dbbb9ee38a7984e87882707ea728f7b052c7b24d7dcee09",
+            "mode": "0o664",
+            "text": "#!/bin/sh\necho b\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-103-shared-data-script-removal/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-103-shared-data-script-removal/pip/venv/bin/activate\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-103-shared-data-script-removal/wheelhouse/datab-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-103-shared-data-script-removal/lockB.txt (line 1))\nInstalling collected packages: datab\nSuccessfully installed datab-1.0\n",
+          "stderr": "",
+          "duration_s": 0.404
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-103-shared-data-script-removal/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-103-shared-data-script-removal/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-103-shared-data-script-removal/wheelhouse/dataa-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-103-shared-data-script-removal/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-103-shared-data-script-removal/wheelhouse/datab-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-103-shared-data-script-removal/lockA.txt (line 2))\nInstalling collected packages: datab, dataa\n\nSuccessfully installed dataa-1.0 datab-1.0\n",
+          "stderr": "",
+          "duration_s": 0.405
+        },
+        {
+          "stage": "incremental_sync_b_uninstall_removed",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "uninstall",
+            "-y",
+            "--disable-pip-version-check",
+            "--no-input",
+            "dataa"
+          ],
+          "returncode": 0,
+          "stdout": "Found existing installation: dataa 1.0\nUninstalling dataa-1.0:\n  Successfully uninstalled dataa-1.0\n",
+          "stderr": "",
+          "duration_s": 0.312
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-103-shared-data-script-removal/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-103-shared-data-script-removal/wheelhouse\nRequirement already satisfied: datab==1.0 in ./.runtime/work/venvs/ws-103-shared-data-script-removal/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/ws-103-shared-data-script-removal/lockB.txt (line 1)) (1.0)\n",
+          "stderr": "",
+          "duration_s": 0.389
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.622
+    },
+    {
+      "fixture_id": "ws-104-coowned-data-removal",
+      "title": "Minimal shared data file disappears when one owner is removed",
+      "tags": [
+        "failure",
+        "collision",
+        "data-file",
+        "minimal"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-data-file-deleted",
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 541,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "305d7b130754626e74e02900467afd68959584867293de35960d3adb62385aa0"
+      },
+      "incremental": {
+        "counts": {
+          "files": 540,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "a6cc8798a5a6ab8802c46a672b3bdba078b75730892ab413b4696c84c14eba90"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/shared/file.txt",
+            "size": 6,
+            "sha256": "7e4fa2eb8c7ac089739d5defc4489fad68a100d92082ca35c6b40a4524821f87",
+            "mode": "0o664",
+            "text": "other\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv/bin/activate\n",
+          "duration_s": 0.027
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv\nResolved 1 package in 0.57ms\nInstalled 1 package in 1ms\n + other==1.0\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv/bin/activate\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv\nResolved 2 packages in 0.51ms\nInstalled 2 packages in 1ms\n + other==1.0\n + owner==1.0\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-104-coowned-data-removal/uv/venv\nResolved 1 package in 0.51ms\nUninstalled 1 package in 0.25ms\n - owner==1.0\n",
+          "duration_s": 0.019
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.183
+    },
+    {
+      "fixture_id": "ws-104-coowned-data-removal",
+      "title": "Minimal shared data file disappears when one owner is removed",
+      "tags": [
+        "failure",
+        "collision",
+        "data-file",
+        "minimal"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "coowned-data-file-deleted",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 539,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "ce67612e43148231ec048ef8f69ea9016dd7961e249c89444d5f84ab7aad0e39"
+      },
+      "incremental": {
+        "counts": {
+          "files": 538,
+          "symlinks": 4,
+          "directories": 84
+        },
+        "digest": "55e6b09bbd9000fb69695d246601ad58c0607cacf3b29873d5e7e5a01356f1df"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 1,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/shared/file.txt",
+            "size": 6,
+            "sha256": "7e4fa2eb8c7ac089739d5defc4489fad68a100d92082ca35c6b40a4524821f87",
+            "mode": "0o664",
+            "text": "other\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [
+          "lib/python3.12/site-packages/shared"
+        ],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-104-coowned-data-removal/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-104-coowned-data-removal/pip/venv/bin/activate\n",
+          "duration_s": 0.028
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-104-coowned-data-removal/wheelhouse/other-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-104-coowned-data-removal/lockB.txt (line 1))\nInstalling collected packages: other\nSuccessfully installed other-1.0\n",
+          "stderr": "",
+          "duration_s": 0.402
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-104-coowned-data-removal/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-104-coowned-data-removal/pip/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-104-coowned-data-removal/wheelhouse/owner-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-104-coowned-data-removal/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-104-coowned-data-removal/wheelhouse/other-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-104-coowned-data-removal/lockA.txt (line 2))\nInstalling collected packages: owner, other\n\nSuccessfully installed other-1.0 owner-1.0\n",
+          "stderr": "",
+          "duration_s": 0.399
+        },
+        {
+          "stage": "incremental_sync_b_uninstall_removed",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "uninstall",
+            "-y",
+            "--disable-pip-version-check",
+            "--no-input",
+            "owner"
+          ],
+          "returncode": 0,
+          "stdout": "Found existing installation: owner 1.0\nUninstalling owner-1.0:\n  Successfully uninstalled owner-1.0\n",
+          "stderr": "",
+          "duration_s": 0.312
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-104-coowned-data-removal/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-104-coowned-data-removal/wheelhouse\nRequirement already satisfied: other==1.0 in ./.runtime/work/venvs/ws-104-coowned-data-removal/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/ws-104-coowned-data-removal/lockB.txt (line 1)) (1.0)\n",
+          "stderr": "",
+          "duration_s": 0.386
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.618
+    },
+    {
+      "fixture_id": "ws-105-pip-record-u2028-upgrade",
+      "title": "pip RECORD split on U+2028 deletes an unrelated file during upgrade",
+      "tags": [
+        "failure",
+        "record-parsing",
+        "pip-only"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 548,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "5679c311dcf317b57327b47a9e705eaf5d9e92cdd11313478bdcb7e3bf224300"
+      },
+      "incremental": {
+        "counts": {
+          "files": 548,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "5679c311dcf317b57327b47a9e705eaf5d9e92cdd11313478bdcb7e3bf224300"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.027
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv\nResolved 2 packages in 0.63ms\nInstalled 2 packages in 1ms\n + victim==1.0\n + weird==2.0\n",
+          "duration_s": 0.014
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv\nResolved 2 packages in 0.46ms\nInstalled 2 packages in 2ms\n + victim==1.0\n + weird==1.0\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/uv/venv\nResolved 2 packages in 0.45ms\nUninstalled 1 package in 0.21ms\nInstalled 1 package in 1ms\n - weird==1.0\n + weird==2.0\n",
+          "duration_s": 0.017
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.193
+    },
+    {
+      "fixture_id": "ws-105-pip-record-u2028-upgrade",
+      "title": "pip RECORD split on U+2028 deletes an unrelated file during upgrade",
+      "tags": [
+        "failure",
+        "record-parsing",
+        "pip-only"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "pip-record-line-separator-split",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 545,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "92693c8a95325b262e313a4a7ba5a4771712f4a5bc845a45adc7fe261ce19c4c"
+      },
+      "incremental": {
+        "counts": {
+          "files": 545,
+          "symlinks": 4,
+          "directories": 87
+        },
+        "digest": "0d7fcd7d8ee609023a5f24425f136b7c17ca61baa5e480eb900085790e8d5349"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 1,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 1
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/b.txt",
+            "size": 11,
+            "sha256": "1cc42e98e361aa3a5cacec08c80ecc9e91aad746bdc7fd8413b617ec67abac52",
+            "mode": "0o664",
+            "text": "victim-top\n"
+          }
+        ],
+        "only_incremental": [
+          {
+            "path": "lib/python3.12/site-packages/pkg/a b.txt",
+            "size": 10,
+            "sha256": "ccc8295349320cc28288919a22bfd685881ed93812c474a1c852ab40c33c4fd8",
+            "mode": "0o664",
+            "text": "weird-old\n"
+          }
+        ],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": [
+          "lib/python3.12/site-packages/pkg"
+        ]
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.021
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse/weird-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse/victim-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt (line 2))\nInstalling collected packages: weird, victim\n\nSuccessfully installed victim-1.0 weird-2.0\n",
+          "stderr": "",
+          "duration_s": 0.407
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-105-pip-record-u2028-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.027
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse/weird-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse/victim-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockA.txt (line 2))\nInstalling collected packages: weird, victim\n\nSuccessfully installed victim-1.0 weird-1.0\n",
+          "stderr": "",
+          "duration_s": 0.405
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-105-pip-record-u2028-upgrade/wheelhouse/weird-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt (line 1))\nRequirement already satisfied: victim==1.0 in ./.runtime/work/venvs/ws-105-pip-record-u2028-upgrade/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/ws-105-pip-record-u2028-upgrade/lockB.txt (line 2)) (1.0)\nInstalling collected packages: weird\n  Attempting uninstall: weird\n    Found existing installation: weird 1.0\n    Uninstalling weird-1.0:\n      Successfully uninstalled weird-1.0\nSuccessfully installed weird-2.0\n",
+          "stderr": "",
+          "duration_s": 0.4
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.329
+    },
+    {
+      "fixture_id": "ws-106-pip-phantom-record-upgrade",
+      "title": "pip phantom RECORD row deletes another package's file during upgrade",
+      "tags": [
+        "failure",
+        "record-parsing",
+        "pip-only"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 548,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "701582556de0dbc83dd2c62fad5fc61631e58f70d800271c735923fdf9d86829"
+      },
+      "incremental": {
+        "counts": {
+          "files": 548,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "701582556de0dbc83dd2c62fad5fc61631e58f70d800271c735923fdf9d86829"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv\nResolved 2 packages in 0.73ms\nInstalled 2 packages in 1ms\n + phantom==2.0\n + victim10==1.0\n",
+          "duration_s": 0.015
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.023
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv\nResolved 2 packages in 0.90ms\nInstalled 2 packages in 1ms\n + phantom==1.0\n + victim10==1.0\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/uv/venv\nResolved 2 packages in 0.52ms\nUninstalled 1 package in 0.22ms\nInstalled 1 package in 1ms\n - phantom==1.0\n + phantom==2.0\n",
+          "duration_s": 0.015
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.176
+    },
+    {
+      "fixture_id": "ws-106-pip-phantom-record-upgrade",
+      "title": "pip phantom RECORD row deletes another package's file during upgrade",
+      "tags": [
+        "failure",
+        "record-parsing",
+        "pip-only"
+      ],
+      "kind": "synthetic",
+      "expected_failure_kind": "pip-phantom-record-entry",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 545,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "4568469530ce465e995c21f0cc11c1c04d003b2461b55d9554193f42316cd8ab"
+      },
+      "incremental": {
+        "counts": {
+          "files": 544,
+          "symlinks": 4,
+          "directories": 86
+        },
+        "digest": "1207955c51533352c01e387b7f5d5a3d17fdc7cb86864e2d31d8456399bc2af6"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 1,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/victim_file.txt",
+            "size": 12,
+            "sha256": "5cae36adfc3b06ed0a78319ceb4131bddb9ed601eed6eda0ea6006532dde8785",
+            "mode": "0o664",
+            "text": "victim-data\n"
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse/victim10-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse/phantom-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt (line 2))\nInstalling collected packages: victim10, phantom\n\nSuccessfully installed phantom-2.0 victim10-1.0\n",
+          "stderr": "",
+          "duration_s": 0.41
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/ws-106-pip-phantom-record-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse\nProcessing ./.runtime/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse/victim10-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockA.txt (line 1))\nProcessing ./.runtime/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse/phantom-1.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockA.txt (line 2))\nInstalling collected packages: victim10, phantom\n\nSuccessfully installed phantom-1.0 victim10-1.0\n",
+          "stderr": "",
+          "duration_s": 0.411
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse\nRequirement already satisfied: victim10==1.0 in ./.runtime/work/venvs/ws-106-pip-phantom-record-upgrade/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt (line 1)) (1.0)\nProcessing ./.runtime/work/fixtures/ws-106-pip-phantom-record-upgrade/wheelhouse/phantom-2.0-py3-none-any.whl (from -r <runtime>/work/fixtures/ws-106-pip-phantom-record-upgrade/lockB.txt (line 2))\nInstalling collected packages: phantom\n  Attempting uninstall: phantom\n    Found existing installation: phantom 1.0\n    Uninstalling phantom-1.0:\n      Successfully uninstalled phantom-1.0\nSuccessfully installed phantom-2.0\n",
+          "stderr": "",
+          "duration_s": 0.402
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.337
+    },
+    {
+      "fixture_id": "real-201-pyjwt-legacy-jwt-remove",
+      "title": "Real PyJWT files disappear when legacy jwt distribution is removed",
+      "tags": [
+        "failure",
+        "real-wheel",
+        "collision",
+        "data-file"
+      ],
+      "kind": "real",
+      "expected_failure_kind": "coowned-data-file-deleted",
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 730,
+          "symlinks": 4,
+          "directories": 112
+        },
+        "digest": "e34071a2b1cdef787e61202155788104e00132b487fc76eadc47af613dadbfe4"
+      },
+      "incremental": {
+        "counts": {
+          "files": 726,
+          "symlinks": 4,
+          "directories": 112
+        },
+        "digest": "228ef6c1523b3e1f8dab9a46151fde679808683d1f375602e7f66d3594725b11"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 4,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/jwt/__init__.py",
+            "size": 1805,
+            "sha256": "d3a4446591308befe70cbc989428dbfa0dfe7ec7eee5d35a57a22043451c253c",
+            "mode": "0o664",
+            "text": "from .api_jwk import PyJWK, PyJWKSet\nfrom .api_jws import (\n    PyJWS,\n    get_algorithm_by_name,\n    get_unverified_header,\n    register_algorithm,\n    unregister_algorithm,\n)\nfrom .api_jwt import PyJWT, decode, decode_complete, encode\nfrom .exceptions import (\n    DecodeError,\n    ExpiredSignatureError,\n    ImmatureSignatureError,\n    InvalidAlgorithmError,\n    InvalidAudienceError,\n    InvalidIssuedAtError,\n    InvalidIssuerError,\n    InvalidKeyError,\n    InvalidSignatureError,\n    InvalidTokenError,\n    MissingRequiredClaimError,\n    PyJWKClientConnectionError,\n    PyJWKClientError,\n    PyJWKError,\n    PyJWKSetError,\n    PyJWTError,\n)\nfrom .jwks_client import PyJWKClient\nfrom .warnings import InsecureKeyLengthWarning\n\n__version__ = \"2.15.1\"\n\n__title__ = \"PyJWT\"\n__description__ = \"JSON Web Token implementation in Python\"\n__url__ = \"https://pyjwt.readthedocs.io\"\n__uri__ = __url__\n__doc__ = f\"{__description__} <{__uri__}>\"\n\n__author__ = \"José Padilla\"\n__email__ = \"hello@jpadilla.com\"\n\n__license__ = \"MIT\"\n__copyright__ = \"Copyright 2015-2026 José Padilla\"\n\n\n__all__ = [\n    \"PyJWS\",\n    \"PyJWT\",\n    \"PyJWKClient\",\n    \"PyJWK\",\n    \"PyJWKSet\",\n    \"decode\",\n    \"decode_complete\",\n    \"encode\",\n    \"get_unverified_header\",\n    \"register_algorithm\",\n    \"unregister_algorithm\",\n    \"get_algorithm_by_name\",\n    # Warnings\n    \"InsecureKeyLengthWarning\",\n    # Exceptions\n    \"DecodeError\",\n    \"ExpiredSignatureError\",\n    \"ImmatureSignatureError\",\n    \"InvalidAlgorithmError\",\n    \"InvalidAudienceError\",\n    \"InvalidIssuedAtError\",\n    \"InvalidIssuerError\",\n    \"InvalidKeyError\",\n    \"InvalidSignatureError\",\n    \"InvalidTokenError\",\n    \"MissingRequiredClaimError\",\n    \"PyJWKClientConnectionError\",\n    \"PyJWKClientError\",\n    \"PyJWKError\",\n    \"PyJWKSetError\",\n    \"PyJWTError\",\n]\n"
+          },
+          {
+            "path": "lib/python3.12/site-packages/jwt/exceptions.py",
+            "size": 2375,
+            "sha256": "3540f48760343221d5e94f933edfc0af4a6b9c01f1c892748ba2c7216cddf154",
+            "mode": "0o664",
+            "text": "class PyJWTError(Exception):\n    \"\"\"\n    Base class for all exceptions\n    \"\"\"\n\n    pass\n\n\nclass InvalidTokenError(PyJWTError):\n    \"\"\"Base exception when ``decode()`` fails on a token\"\"\"\n\n    pass\n\n\nclass DecodeError(InvalidTokenError):\n    \"\"\"Raised when a token cannot be decoded because it failed validation\"\"\"\n\n    pass\n\n\nclass InvalidSignatureError(DecodeError):\n    \"\"\"Raised when a token's signature doesn't match the one provided as part of\n    the token.\"\"\"\n\n    pass\n\n\nclass ExpiredSignatureError(InvalidTokenError):\n    \"\"\"Raised when a token's ``exp`` claim indicates that it has expired\"\"\"\n\n    pass\n\n\nclass InvalidAudienceError(InvalidTokenError):\n    \"\"\"Raised when a token's ``aud`` claim does not match one of the expected\n    audience values\"\"\"\n\n    pass\n\n\nclass InvalidIssuerError(InvalidTokenError):\n    \"\"\"Raised when a token's ``iss`` claim does not match the expected issuer\"\"\"\n\n    pass\n\n\nclass InvalidIssuedAtError(InvalidTokenError):\n    \"\"\"Raised when a token's ``iat`` claim is non-numeric\"\"\"\n\n    pass\n\n\nclass ImmatureSignatureError(InvalidTokenError):\n    \"\"\"Raised when a token's ``nbf`` or ``iat`` claims represent a time in the future\"\"\"\n\n    pass\n\n\nclass InvalidKeyError(PyJWTError):\n    \"\"\"Raised when the specified key is not in the proper format\"\"\"\n\n    pass\n\n\nclass InvalidAlgorithmError(InvalidTokenError):\n    \"\"\"Raised when the specified algorithm is not recognized by PyJWT\"\"\"\n\n    pass\n\n\nclass MissingRequiredClaimError(InvalidTokenError):\n    \"\"\"Raised when a claim that is required to be present is not contained\n    in the claimset\"\"\"\n\n    def __init__(self, claim: str) -> None:\n        self.claim = claim\n\n    def __str__(self) -> str:\n        return f'Token is missing the \"{self.claim}\" claim'\n\n\nclass PyJWKError(PyJWTError):\n    pass\n\n\nclass MissingCryptographyError(PyJWKError):\n    \"\"\"Raised if the algorithm requires ``cryptography`` to be installed and it is not available.\"\"\"\n\n    pass\n\n\nclass PyJWKSetError(PyJWTError):\n    pass\n\n\nclass PyJWKClientError(PyJWTError):\n    pass\n\n\nclass PyJWKClientConnectionError(PyJWKClientError):\n    pass\n\n\nclass InvalidSubjectError(InvalidTokenError):\n    \"\"\"Raised when a token's ``sub`` claim is not a string or doesn't match the expected ``subject``\"\"\"\n\n    pass\n\n\nclass InvalidJTIError(InvalidTokenError):\n    \"\"\"Raised when a token's ``jti`` claim is not a string\"\"\"\n\n    pass\n"
+          },
+          {
+            "path": "lib/python3.12/site-packages/jwt/py.typed",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mode": "0o664",
+            "text": ""
+          },
+          {
+            "path": "lib/python3.12/site-packages/jwt/utils.py",
+            "size": 4076,
+            "sha256": "b9d89ca2f37984f3779d6a85029b9acd535fa2a776444ffc32d2211b83853aaf",
+            "mode": "0o664",
+            "text": null
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv\nResolved 4 packages in 0.50ms\nInstalled 4 packages in 10ms\n + cffi==2.1.1\n + cryptography==51.0.1\n + pycparser==3.12\n + pyjwt==2.15.1\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv/bin/activate\n",
+          "duration_s": 0.022
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv\nResolved 5 packages in 0.54ms\nInstalled 5 packages in 8ms\n + cffi==2.1.1\n + cryptography==51.0.1\n + jwt==1.4.0\n + pycparser==3.12\n + pyjwt==2.15.1\n",
+          "duration_s": 0.02
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/uv/venv\nResolved 4 packages in 0.72ms\nUninstalled 1 package in 0.28ms\n - jwt==1.4.0\n",
+          "duration_s": 0.015
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.235
+    },
+    {
+      "fixture_id": "real-201-pyjwt-legacy-jwt-remove",
+      "title": "Real PyJWT files disappear when legacy jwt distribution is removed",
+      "tags": [
+        "failure",
+        "real-wheel",
+        "collision",
+        "data-file"
+      ],
+      "kind": "real",
+      "expected_failure_kind": "coowned-data-file-deleted",
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "transition_failure",
+      "fresh": {
+        "counts": {
+          "files": 725,
+          "symlinks": 4,
+          "directories": 112
+        },
+        "digest": "82eb6b7905a5c07f8fbb42325d7b825e528119e1de0b01f4f2527dccae89f062"
+      },
+      "incremental": {
+        "counts": {
+          "files": 721,
+          "symlinks": 4,
+          "directories": 112
+        },
+        "digest": "f10d43735fcaffa1b0120252d9c324d290f2aa53ef1505c2b44f78c5b4d4366a"
+      },
+      "diff": {
+        "is_equivalent": false,
+        "counts": {
+          "only_fresh": 4,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [
+          {
+            "path": "lib/python3.12/site-packages/jwt/__init__.py",
+            "size": 1805,
+            "sha256": "d3a4446591308befe70cbc989428dbfa0dfe7ec7eee5d35a57a22043451c253c",
+            "mode": "0o664",
+            "text": "from .api_jwk import PyJWK, PyJWKSet\nfrom .api_jws import (\n    PyJWS,\n    get_algorithm_by_name,\n    get_unverified_header,\n    register_algorithm,\n    unregister_algorithm,\n)\nfrom .api_jwt import PyJWT, decode, decode_complete, encode\nfrom .exceptions import (\n    DecodeError,\n    ExpiredSignatureError,\n    ImmatureSignatureError,\n    InvalidAlgorithmError,\n    InvalidAudienceError,\n    InvalidIssuedAtError,\n    InvalidIssuerError,\n    InvalidKeyError,\n    InvalidSignatureError,\n    InvalidTokenError,\n    MissingRequiredClaimError,\n    PyJWKClientConnectionError,\n    PyJWKClientError,\n    PyJWKError,\n    PyJWKSetError,\n    PyJWTError,\n)\nfrom .jwks_client import PyJWKClient\nfrom .warnings import InsecureKeyLengthWarning\n\n__version__ = \"2.15.1\"\n\n__title__ = \"PyJWT\"\n__description__ = \"JSON Web Token implementation in Python\"\n__url__ = \"https://pyjwt.readthedocs.io\"\n__uri__ = __url__\n__doc__ = f\"{__description__} <{__uri__}>\"\n\n__author__ = \"José Padilla\"\n__email__ = \"hello@jpadilla.com\"\n\n__license__ = \"MIT\"\n__copyright__ = \"Copyright 2015-2026 José Padilla\"\n\n\n__all__ = [\n    \"PyJWS\",\n    \"PyJWT\",\n    \"PyJWKClient\",\n    \"PyJWK\",\n    \"PyJWKSet\",\n    \"decode\",\n    \"decode_complete\",\n    \"encode\",\n    \"get_unverified_header\",\n    \"register_algorithm\",\n    \"unregister_algorithm\",\n    \"get_algorithm_by_name\",\n    # Warnings\n    \"InsecureKeyLengthWarning\",\n    # Exceptions\n    \"DecodeError\",\n    \"ExpiredSignatureError\",\n    \"ImmatureSignatureError\",\n    \"InvalidAlgorithmError\",\n    \"InvalidAudienceError\",\n    \"InvalidIssuedAtError\",\n    \"InvalidIssuerError\",\n    \"InvalidKeyError\",\n    \"InvalidSignatureError\",\n    \"InvalidTokenError\",\n    \"MissingRequiredClaimError\",\n    \"PyJWKClientConnectionError\",\n    \"PyJWKClientError\",\n    \"PyJWKError\",\n    \"PyJWKSetError\",\n    \"PyJWTError\",\n]\n"
+          },
+          {
+            "path": "lib/python3.12/site-packages/jwt/exceptions.py",
+            "size": 2375,
+            "sha256": "3540f48760343221d5e94f933edfc0af4a6b9c01f1c892748ba2c7216cddf154",
+            "mode": "0o664",
+            "text": "class PyJWTError(Exception):\n    \"\"\"\n    Base class for all exceptions\n    \"\"\"\n\n    pass\n\n\nclass InvalidTokenError(PyJWTError):\n    \"\"\"Base exception when ``decode()`` fails on a token\"\"\"\n\n    pass\n\n\nclass DecodeError(InvalidTokenError):\n    \"\"\"Raised when a token cannot be decoded because it failed validation\"\"\"\n\n    pass\n\n\nclass InvalidSignatureError(DecodeError):\n    \"\"\"Raised when a token's signature doesn't match the one provided as part of\n    the token.\"\"\"\n\n    pass\n\n\nclass ExpiredSignatureError(InvalidTokenError):\n    \"\"\"Raised when a token's ``exp`` claim indicates that it has expired\"\"\"\n\n    pass\n\n\nclass InvalidAudienceError(InvalidTokenError):\n    \"\"\"Raised when a token's ``aud`` claim does not match one of the expected\n    audience values\"\"\"\n\n    pass\n\n\nclass InvalidIssuerError(InvalidTokenError):\n    \"\"\"Raised when a token's ``iss`` claim does not match the expected issuer\"\"\"\n\n    pass\n\n\nclass InvalidIssuedAtError(InvalidTokenError):\n    \"\"\"Raised when a token's ``iat`` claim is non-numeric\"\"\"\n\n    pass\n\n\nclass ImmatureSignatureError(InvalidTokenError):\n    \"\"\"Raised when a token's ``nbf`` or ``iat`` claims represent a time in the future\"\"\"\n\n    pass\n\n\nclass InvalidKeyError(PyJWTError):\n    \"\"\"Raised when the specified key is not in the proper format\"\"\"\n\n    pass\n\n\nclass InvalidAlgorithmError(InvalidTokenError):\n    \"\"\"Raised when the specified algorithm is not recognized by PyJWT\"\"\"\n\n    pass\n\n\nclass MissingRequiredClaimError(InvalidTokenError):\n    \"\"\"Raised when a claim that is required to be present is not contained\n    in the claimset\"\"\"\n\n    def __init__(self, claim: str) -> None:\n        self.claim = claim\n\n    def __str__(self) -> str:\n        return f'Token is missing the \"{self.claim}\" claim'\n\n\nclass PyJWKError(PyJWTError):\n    pass\n\n\nclass MissingCryptographyError(PyJWKError):\n    \"\"\"Raised if the algorithm requires ``cryptography`` to be installed and it is not available.\"\"\"\n\n    pass\n\n\nclass PyJWKSetError(PyJWTError):\n    pass\n\n\nclass PyJWKClientError(PyJWTError):\n    pass\n\n\nclass PyJWKClientConnectionError(PyJWKClientError):\n    pass\n\n\nclass InvalidSubjectError(InvalidTokenError):\n    \"\"\"Raised when a token's ``sub`` claim is not a string or doesn't match the expected ``subject``\"\"\"\n\n    pass\n\n\nclass InvalidJTIError(InvalidTokenError):\n    \"\"\"Raised when a token's ``jti`` claim is not a string\"\"\"\n\n    pass\n"
+          },
+          {
+            "path": "lib/python3.12/site-packages/jwt/py.typed",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mode": "0o664",
+            "text": ""
+          },
+          {
+            "path": "lib/python3.12/site-packages/jwt/utils.py",
+            "size": 4076,
+            "sha256": "b9d89ca2f37984f3779d6a85029b9acd535fa2a776444ffc32d2211b83853aaf",
+            "mode": "0o664",
+            "text": null
+          }
+        ],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/pyjwt-2.15.1-py3-none-any.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 1))\nProcessing ./.runtime/real-wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 2))\nProcessing ./.runtime/real-wheelhouse/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 3))\nProcessing ./.runtime/real-wheelhouse/pycparser-3.12-py3-none-any.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 4))\nInstalling collected packages: PyJWT, pycparser, cffi, cryptography\n\nSuccessfully installed PyJWT-2.15.1 cffi-2.1.1 cryptography-51.0.1 pycparser-3.12\n",
+          "stderr": "",
+          "duration_s": 0.467
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv/bin/activate\n",
+          "duration_s": 0.038
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/pyjwt-2.15.1-py3-none-any.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt (line 1))\nProcessing ./.runtime/real-wheelhouse/jwt-1.4.0-py3-none-any.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt (line 2))\nProcessing ./.runtime/real-wheelhouse/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt (line 3))\nProcessing ./.runtime/real-wheelhouse/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt (line 4))\nProcessing ./.runtime/real-wheelhouse/pycparser-3.12-py3-none-any.whl (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockA.txt (line 5))\nInstalling collected packages: PyJWT, pycparser, cffi, cryptography, jwt\n\nSuccessfully installed PyJWT-2.15.1 cffi-2.1.1 cryptography-51.0.1 jwt-1.4.0 pycparser-3.12\n",
+          "stderr": "",
+          "duration_s": 0.477
+        },
+        {
+          "stage": "incremental_sync_b_uninstall_removed",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "uninstall",
+            "-y",
+            "--disable-pip-version-check",
+            "--no-input",
+            "jwt"
+          ],
+          "returncode": 0,
+          "stdout": "Found existing installation: jwt 1.4.0\nUninstalling jwt-1.4.0:\n  Successfully uninstalled jwt-1.4.0\n",
+          "stderr": "",
+          "duration_s": 0.31
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nRequirement already satisfied: PyJWT==2.15.1 in ./.runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 1)) (2.15.1)\nRequirement already satisfied: cryptography==51.0.1 in ./.runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 2)) (51.0.1)\nRequirement already satisfied: cffi==2.1.1 in ./.runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 3)) (2.1.1)\nRequirement already satisfied: pycparser==3.12 in ./.runtime/work/venvs/real-201-pyjwt-legacy-jwt-remove/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/real-201-pyjwt-legacy-jwt-remove/lockB.txt (line 4)) (3.12)\n",
+          "stderr": "",
+          "duration_s": 0.389
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.808
+    },
+    {
+      "fixture_id": "real-202-pyjwt-upgrade",
+      "title": "Real PyJWT 1.7.1 -> 2.15.1 upgrade stays equivalent",
+      "tags": [
+        "control",
+        "real-wheel",
+        "upgrade"
+      ],
+      "kind": "real",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 555,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "f3c2b6c48e7227b7317e54c98aac7e3babe4d9a86e3d2adebaa5a6119f50ab34"
+      },
+      "incremental": {
+        "counts": {
+          "files": 555,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "f3c2b6c48e7227b7317e54c98aac7e3babe4d9a86e3d2adebaa5a6119f50ab34"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.027
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-202-pyjwt-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv\nResolved 1 package in 0.45ms\nInstalled 1 package in 2ms\n + pyjwt==2.15.1\n",
+          "duration_s": 0.016
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-202-pyjwt-upgrade/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv\nResolved 1 package in 0.44ms\nInstalled 1 package in 2ms\n + pyjwt==1.7.1\n",
+          "duration_s": 0.017
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-202-pyjwt-upgrade/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-202-pyjwt-upgrade/uv/venv\nResolved 1 package in 0.48ms\nUninstalled 1 package in 0.34ms\nInstalled 1 package in 2ms\n - pyjwt==1.7.1\n + pyjwt==2.15.1\n",
+          "duration_s": 0.019
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.184
+    },
+    {
+      "fixture_id": "real-202-pyjwt-upgrade",
+      "title": "Real PyJWT 1.7.1 -> 2.15.1 upgrade stays equivalent",
+      "tags": [
+        "control",
+        "real-wheel",
+        "upgrade"
+      ],
+      "kind": "real",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 553,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "492361e2eb6c41535b71915da4d22e1213742fdc4269732d6e37757e893dfc4a"
+      },
+      "incremental": {
+        "counts": {
+          "files": 553,
+          "symlinks": 4,
+          "directories": 85
+        },
+        "digest": "492361e2eb6c41535b71915da4d22e1213742fdc4269732d6e37757e893dfc4a"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-202-pyjwt-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-202-pyjwt-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.029
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-202-pyjwt-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/pyjwt-2.15.1-py3-none-any.whl (from -r <runtime>/work/fixtures/real-202-pyjwt-upgrade/lockB.txt (line 1))\nInstalling collected packages: PyJWT\nSuccessfully installed PyJWT-2.15.1\n",
+          "stderr": "",
+          "duration_s": 0.401
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-202-pyjwt-upgrade/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-202-pyjwt-upgrade/pip/venv/bin/activate\n",
+          "duration_s": 0.024
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-202-pyjwt-upgrade/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/PyJWT-1.7.1-py2.py3-none-any.whl (from -r <runtime>/work/fixtures/real-202-pyjwt-upgrade/lockA.txt (line 1))\nInstalling collected packages: PyJWT\nSuccessfully installed PyJWT-1.7.1\n",
+          "stderr": "",
+          "duration_s": 0.401
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-202-pyjwt-upgrade/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/pyjwt-2.15.1-py3-none-any.whl (from -r <runtime>/work/fixtures/real-202-pyjwt-upgrade/lockB.txt (line 1))\nInstalling collected packages: PyJWT\n  Attempting uninstall: PyJWT\n    Found existing installation: PyJWT 1.7.1\n    Uninstalling PyJWT-1.7.1:\n      Successfully uninstalled PyJWT-1.7.1\nSuccessfully installed PyJWT-2.15.1\n",
+          "stderr": "",
+          "duration_s": 0.404
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 1.329
+    },
+    {
+      "fixture_id": "real-203-opencv-variant-switch",
+      "title": "Real OpenCV Python -> headless variant switch stays equivalent",
+      "tags": [
+        "control",
+        "real-wheel",
+        "collision",
+        "variant-switch"
+      ],
+      "kind": "real",
+      "expected_failure_kind": null,
+      "installer": "uv",
+      "installer_pinned_version": "0.11.32",
+      "installer_detected_version": "0.11.32",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 1529,
+          "symlinks": 4,
+          "directories": 232
+        },
+        "digest": "96e7c52b3b9bf32cc6b7728e9f46168c5bd1a8ea8954cb8109e61967bf93127e"
+      },
+      "incremental": {
+        "counts": {
+          "files": 1529,
+          "symlinks": 4,
+          "directories": 232
+        },
+        "digest": "96e7c52b3b9bf32cc6b7728e9f46168c5bd1a8ea8954cb8109e61967bf93127e"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv/bin/activate\n",
+          "duration_s": 0.028
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv\nResolved 2 packages in 0.56ms\nInstalled 2 packages in 56ms\n + numpy==2.5.5\n + opencv-python-headless==5.1.0.95\n",
+          "duration_s": 0.073
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-203-opencv-variant-switch/lockA.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv\nResolved 2 packages in 0.53ms\nInstalled 2 packages in 74ms\n + numpy==2.5.5\n + opencv-python==5.1.0.95\n",
+          "duration_s": 0.092
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "uv",
+            "pip",
+            "sync",
+            "<runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--link-mode",
+            "copy",
+            "--python",
+            "<venv>/bin/python"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using Python 3.12.13 environment at: .runtime/work/venvs/real-203-opencv-variant-switch/uv/venv\nResolved 2 packages in 0.64ms\nUninstalled 1 package in 13ms\nInstalled 1 package in 38ms\n - opencv-python==5.1.0.95\n + opencv-python-headless==5.1.0.95\n",
+          "duration_s": 0.069
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 0.807
+    },
+    {
+      "fixture_id": "real-203-opencv-variant-switch",
+      "title": "Real OpenCV Python -> headless variant switch stays equivalent",
+      "tags": [
+        "control",
+        "real-wheel",
+        "collision",
+        "variant-switch"
+      ],
+      "kind": "real",
+      "expected_failure_kind": null,
+      "installer": "pip",
+      "installer_pinned_version": "26.3.1",
+      "installer_detected_version": "26.3.1",
+      "status": "equivalent",
+      "fresh": {
+        "counts": {
+          "files": 1526,
+          "symlinks": 4,
+          "directories": 232
+        },
+        "digest": "d776726b93e98c1e6fb3f24befc5d88b3f8ff5fdefa42e8ce35938f5efce236e"
+      },
+      "incremental": {
+        "counts": {
+          "files": 1526,
+          "symlinks": 4,
+          "directories": 232
+        },
+        "digest": "d776726b93e98c1e6fb3f24befc5d88b3f8ff5fdefa42e8ce35938f5efce236e"
+      },
+      "diff": {
+        "is_equivalent": true,
+        "counts": {
+          "only_fresh": 0,
+          "only_incremental": 0,
+          "changed": 0,
+          "links_only_fresh": 0,
+          "links_only_incremental": 0,
+          "links_changed": 0,
+          "dirs_only_fresh": 0,
+          "dirs_only_incremental": 0
+        },
+        "only_fresh": [],
+        "only_incremental": [],
+        "changed": [],
+        "links_only_fresh": [],
+        "links_only_incremental": [],
+        "links_changed": [],
+        "dirs_only_fresh": [],
+        "dirs_only_incremental": []
+      },
+      "commands": [
+        {
+          "stage": "fresh_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-203-opencv-variant-switch/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-203-opencv-variant-switch/pip/venv/bin/activate\n",
+          "duration_s": 0.03
+        },
+        {
+          "stage": "fresh_install_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt (line 1))\nProcessing ./.runtime/real-wheelhouse/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r <runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt (line 2))\nInstalling collected packages: numpy, opencv-python-headless\n\nSuccessfully installed numpy-2.5.5 opencv-python-headless-5.1.0.95\n",
+          "stderr": "",
+          "duration_s": 1.07
+        },
+        {
+          "stage": "incremental_create_venv",
+          "argv": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "3.12",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Using CPython 3.12.13\nCreating virtual environment with seed packages at: .runtime/work/venvs/real-203-opencv-variant-switch/pip/venv\n + pip==26.3.1\nActivate with: source .runtime/work/venvs/real-203-opencv-variant-switch/pip/venv/bin/activate\n",
+          "duration_s": 0.025
+        },
+        {
+          "stage": "incremental_install_a",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-203-opencv-variant-switch/lockA.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/opencv_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-203-opencv-variant-switch/lockA.txt (line 1))\nProcessing ./.runtime/real-wheelhouse/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r <runtime>/work/fixtures/real-203-opencv-variant-switch/lockA.txt (line 2))\nInstalling collected packages: numpy, opencv-python\n\nSuccessfully installed numpy-2.5.5 opencv-python-5.1.0.95\n",
+          "stderr": "",
+          "duration_s": 1.317
+        },
+        {
+          "stage": "incremental_sync_b_uninstall_removed",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "uninstall",
+            "-y",
+            "--disable-pip-version-check",
+            "--no-input",
+            "opencv-python"
+          ],
+          "returncode": 0,
+          "stdout": "Found existing installation: opencv-python 5.1.0.95\nUninstalling opencv-python-5.1.0.95:\n  Successfully uninstalled opencv-python-5.1.0.95\n",
+          "stderr": "",
+          "duration_s": 0.318
+        },
+        {
+          "stage": "incremental_sync_b",
+          "argv": [
+            "<venv>/bin/python",
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--no-index",
+            "--find-links",
+            "<real-wheelhouse>",
+            "--no-cache-dir",
+            "--no-compile",
+            "-r",
+            "<runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt"
+          ],
+          "returncode": 0,
+          "stdout": "Looking in links: <real-wheelhouse>\nProcessing ./.runtime/real-wheelhouse/opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r <runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt (line 1))\nRequirement already satisfied: numpy==2.5.5 in ./.runtime/work/venvs/real-203-opencv-variant-switch/pip/venv/lib/python3.12/site-packages (from -r <runtime>/work/fixtures/real-203-opencv-variant-switch/lockB.txt (line 2)) (2.5.5)\nInstalling collected packages: opencv-python-headless\nSuccessfully installed opencv-python-headless-5.1.0.95\n",
+          "stderr": "",
+          "duration_s": 0.89
+        }
+      ],
+      "harness_errors": [],
+      "duration_s": 4.058
+    }
+  ],
+  "expectations": {
+    "expected_total": 12,
+    "expected_observed": 12,
+    "missing": [],
+    "unexpected": [],
+    "undeclared_kinds": [],
+    "harness_errors": []
+  },
+  "harness_errors": [],
+  "fixture_ids": [
+    "ws-001-benign-upgrade",
+    "ws-002-benign-replace-package",
+    "ws-003-benign-data-script-update",
+    "ws-004-benign-handoff-shared-file",
+    "ws-005-benign-remove-all-shared-owners",
+    "ws-101-coowned-data-upgrade",
+    "ws-102-shared-console-script-upgrade",
+    "ws-103-shared-data-script-removal",
+    "ws-104-coowned-data-removal",
+    "ws-105-pip-record-u2028-upgrade",
+    "ws-106-pip-phantom-record-upgrade",
+    "real-201-pyjwt-legacy-jwt-remove",
+    "real-202-pyjwt-upgrade",
+    "real-203-opencv-variant-switch"
+  ],
+  "installers": [
+    "uv",
+    "pip"
+  ]
+}

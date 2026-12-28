@@ -60,6 +60,13 @@ Public repo: `openbenchwork/wheel-survivor` (Apache-2.0).
 - Regenerate checked-in reports with `experiments/run_suite.py`; do not
   hand-edit generated JSON/CSV/summary tables. Narrative `reports/findings.md`
   must stay consistent with generated numbers.
+- Retro-gate criteria/thresholds are fixed in `GATE.md`. `experiments/check_gate.py`
+  recomputes observations from raw rows/fixture definitions (never from stored
+  `criteria.success`), writes `reports/gate.json` with criteria/kills/flags/evidence
+  SHA-256 hashes, and fails closed on missing/malformed/tampered/stale evidence.
+  After any evidence or hashed-source change, rerun `check_gate.py` and ensure
+  `check_gate.py --check` stays green; CI runs gate freshness plus tests. Do not
+  hand-edit `reports/gate.json` or weaken `GATE.md` thresholds.
 
 ## Pinned snapshot (2026-12-27)
 
@@ -71,7 +78,11 @@ Public repo: `openbenchwork/wheel-survivor` (Apache-2.0).
 - Matrix: 60 scenarios (10 templates × 6 variants), 120 transitions, 18
   equivalent, 102 failures, 0 harness errors; kill criterion evaluated true,
   triggered false; matrix criteria success true.
-- Tests: 33 (29 offline + 4 live; OpenCV live test skips if large wheels not
+- Gate (`reports/gate.json`): passed; S1 4/4 verified kinds (≥3), S2 4/4
+  minimal fixtures materialized deterministically, S3 28/28 transitions / 7
+  clean / 12 expected / 0 errors, S4 120/120 collision-bearing matrix
+  transitions (≥100) / 102 failures; K1 evaluated true, triggered false.
+- Tests: 37 (33 offline + 4 live; OpenCV live test skips if large wheels not
   fetched).
 
 ## Commands
@@ -81,10 +92,12 @@ uv sync --extra dev --extra installers
 uv run python experiments/fetch_real_wheels.py        # small (~5 MB)
 uv run python experiments/fetch_real_wheels.py --all  # +OpenCV/numpy (~145 MB)
 uv run ruff check .
-uv run pytest -q -m "not live"                        # 29 offline tests
+uv run python experiments/check_gate.py --check       # gate freshness + pass
+uv run pytest -q -m "not live"                        # 33 offline tests
 uv run pytest -q -m live                              # live; OpenCV skips if absent
 uv run python experiments/run_suite.py --output-dir reports --real all --fresh-matrix
 uv run python experiments/run_suite.py --output-dir reports --real none --skip-matrix
+uv run python experiments/check_gate.py               # rewrite reports/gate.json
 
 uv run wheel-survivor installers [--json]
 uv run wheel-survivor list [--tag ...] [--json]
@@ -106,8 +119,10 @@ uv run wheel-survivor matrix --scenarios 60 --checkpoint .runtime/matrix-checkpo
 - `src/wheel_survivor/matrix.py` — 60-scenario resumable transition matrix
 - `src/wheel_survivor/reporting.py` — JSON/CSV/Markdown export
 - `src/wheel_survivor/cli.py` — CLI
-- `experiments/` — `fetch_real_wheels.py`, `run_suite.py`, `run_matrix.py`
+- `experiments/` — `fetch_real_wheels.py`, `run_suite.py`, `run_matrix.py`,
+  `check_gate.py`
 - `reports/` — `corpus.json`, `results.json`, `failure-kinds.json`,
-  `matrix.json`, `summary.csv`, `summary.md`, `findings.md`
+  `matrix.json`, `gate.json`, `summary.csv`, `summary.md`, `findings.md`
+- `GATE.md` — retro-gate criteria, thresholds, fail-closed rules
 - `docs/methodology.md` — protocol, snapshot, conventions, matrix, limits
-- `tests/` — 29 offline + 4 live tests
+- `tests/` — 33 offline + 4 live tests

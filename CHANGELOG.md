@@ -74,14 +74,28 @@ Initial public release.
     102 failures, 0 harness errors, kill criterion not triggered, matrix
     criteria success true;
   - `findings.md` narrative and prior-art/limitations review.
-- **Tests**: 33 tests (29 offline + 4 live) covering wheel construction/RECORD,
+- **Retroactive gate** (`GATE.md`, `experiments/check_gate.py`,
+  `reports/gate.json`): recomputes local measurable proposal criteria from raw
+  curated transition rows, matrix rows, and fixture/kind definitions (never
+  hardcoded outcomes or stored `criteria.success`); cross-checks checked-in
+  summary/criteria/proposal/corpus/failure-kind aggregates; runs offline
+  fixture materialization twice for determinism; records criteria, kill,
+  flags, evidence SHA-256 hashes, and fail-closed behavior. Result:
+  `gate_passed = true` — S1 4/4 verified failure kinds (≥3 threshold), S2 4/4
+  minimal fixtures materialized deterministically (≤4 wheels), S3 28/28
+  curated transitions / 7 clean controls equivalent / 12/12 expected failures
+  / 0 harness errors, S4 120/120 collision-bearing matrix transitions (≥100) /
+  102 failures; kill criterion K1 evaluated true, not triggered.
+- **Tests**: 37 tests (33 offline + 4 live) covering wheel construction/RECORD,
   snapshot/diff normalization, fixture/kind/matrix manifests, fake-runner
   verification/criteria/report export, matrix checkpoint/resume/kill logic,
-  CLI list/show/materialize, live uv/pip small-real suite via CLI, live matrix
-  resume, installer probe, and optional live OpenCV variant switch.
-- **CI**: `unit` job (ruff + 29 offline tests) and `live` job (installs
-  `uv==0.11.32`, fetches small pinned real wheels, runs live tests, and runs a
-  small-real suite smoke without matrix).
+  CLI list/show/materialize, gate freshness/tamper/missing fail-closed checks,
+  live uv/pip small-real suite via CLI, live matrix resume, installer probe,
+  and optional live OpenCV variant switch.
+- **CI**: `unit` job (ruff + gate freshness `check_gate.py --check` + 33
+  offline tests) and `live` job (installs `uv==0.11.32`, fetches small pinned
+  real wheels, runs live tests, and runs a small-real suite smoke without
+  matrix).
 
 ### Notes
 

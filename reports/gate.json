@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "project": "wheel-survivor",
+  "version": "0.1.0",
+  "all_success_passed": true,
+  "kill_triggered": false,
+  "fail_closed": true,
+  "gate_passed": true,
+  "failure_reasons": [],
+  "flags": {
+    "evidence_present": true,
+    "evidence_parseable": true,
+    "curated_rows_valid": true,
+    "matrix_rows_valid": true,
+    "curated_checked_in_consistent": true,
+    "matrix_checked_in_consistent": true,
+    "failure_kinds_checked_in_consistent": true,
+    "corpus_checked_in_consistent": true,
+    "materialization_deterministic": true,
+    "kill_criterion_evaluated": true,
+    "fail_closed": true
+  },
+  "criteria": [
+    {
+      "id": "S1_distinct_failure_kinds",
+      "description": "At least three distinct reproducible transition failures verified from fresh-vs-incremental diffs, with every declared failure kind verified by its representative path-suffix checks.",
+      "threshold": {
+        "min_verified_kinds": 3,
+        "all_declared_kinds_verified": true,
+        "declared_kinds": 4
+      },
+      "observed": {
+        "verified_kinds": 4,
+        "verified_kind_ids": [
+          "coowned-data-file-deleted",
+          "coowned-generated-script-deleted",
+          "pip-record-line-separator-split",
+          "pip-phantom-record-entry"
+        ],
+        "declared_kinds": 4,
+        "unverified_kind_ids": [],
+        "undeclared_expected_kinds": 0,
+        "curated_rows_valid": true
+      },
+      "passed": true
+    },
+    {
+      "id": "S2_minimized_materializable_fixtures",
+      "description": "Every verified failure kind has a non-real failure-tagged representative fixture with 1-4 synthetic wheels that materializes offline twice to byte-identical wheels, locks, and README.",
+      "threshold": {
+        "min_verified_kinds": 3,
+        "coverage": "all_verified_kinds",
+        "max_wheels": 4,
+        "deterministic_runs": 2
+      },
+      "observed": {
+        "verified_kinds": 4,
+        "minimal_fixtures_ok": 4,
+        "fixtures": [
+          {
+            "kind_id": "coowned-data-file-deleted",
+            "fixture_id": "ws-104-coowned-data-removal",
+            "wheels": 2,
+            "synthetic": true,
+            "failure_tag": true,
+            "deterministic": true,
+            "valid": true,
+            "error": null
+          },
+          {
+            "kind_id": "coowned-generated-script-deleted",
+            "fixture_id": "ws-102-shared-console-script-upgrade",
+            "wheels": 3,
+            "synthetic": true,
+            "failure_tag": true,
+            "deterministic": true,
+            "valid": true,
+            "error": null
+          },
+          {
+            "kind_id": "pip-record-line-separator-split",
+            "fixture_id": "ws-105-pip-record-u2028-upgrade",
+            "wheels": 3,
+            "synthetic": true,
+            "failure_tag": true,
+            "deterministic": true,
+            "valid": true,
+            "error": null
+          },
+          {
+            "kind_id": "pip-phantom-record-entry",
+            "fixture_id": "ws-106-pip-phantom-record-upgrade",
+            "wheels": 3,
+            "synthetic": true,
+            "failure_tag": true,
+            "deterministic": true,
+            "valid": true,
+            "error": null
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "S3_curated_suite_integrity",
+      "description": "Curated suite complete and consistent on both pinned real installers: all fixtures/transitions executed, clean controls equivalent, all expected failures observed with no unexpected failures or harness errors, all commands exit 0, and checked-in aggregates match recomputation.",
+      "threshold": {
+        "fixtures": 14,
+        "synthetic_fixtures": 11,
+        "real_fixtures": 3,
+        "transitions": 28,
+        "clean_fixtures": 7,
+        "expected_failure_pairs": 12,
+        "harness_errors": 0,
+        "missing_expected_failures": 0,
+        "unexpected_failures": 0,
+        "non_zero_commands": 0,
+        "pinned_installers": {
+          "uv": "0.11.32",
+          "pip": "26.3.1"
+        }
+      },
+      "observed": {
+        "fixtures": 14,
+        "synthetic_fixtures": 11,
+        "real_fixtures": 3,
+        "installers": [
+          "uv",
+          "pip"
+        ],
+        "transitions": 28,
+        "expected_transitions": 28,
+        "equivalent_transitions": 16,
+        "transition_failures": 12,
+        "clean_fixtures": 7,
+        "clean_transitions": 14,
+        "clean_fixtures_equivalent": true,
+        "expected_failure_pairs_total": 12,
+        "expected_failure_pairs_observed": 12,
+        "missing_expected_failures": 0,
+        "unexpected_failures": 0,
+        "undeclared_expected_kinds": 0,
+        "harness_errors": 0,
+        "command_errors": 0,
+        "installers_available": true,
+        "pinned_versions_ok": true,
+        "all_installers_exercised": true,
+        "all_fixtures_executed": true,
+        "rows_valid": true,
+        "checked_in_consistent": true
+      },
+      "passed": true
+    },
+    {
+      "id": "S4_collision_matrix_health",
+      "description": "Complete deterministic collision-bearing matrix: all configured scenarios collision-bearing, every row matches generated fixture definitions, health checks pass, and real transition failures exist.",
+      "threshold": {
+        "scenarios": 60,
+        "transitions": 120,
+        "min_collision_bearing_transitions_completed": 100,
+        "all_scenarios_collision_bearing": true,
+        "both_installers_exercised": true,
+        "harness_errors": 0,
+        "non_zero_commands": 0,
+        "min_transition_failures": 1
+      },
+      "observed": {
+        "available": true,
+        "scenarios": 60,
+        "installers": [
+          "uv",
+          "pip"
+        ],
+        "expected_transitions": 120,
+        "completed_transitions": 120,
+        "collision_bearing_scenarios": 60,
+        "collision_bearing_transitions": 120,
+        "equivalent_transitions": 18,
+        "transition_failures": 102,
+        "harness_errors": 0,
+        "command_errors": 0,
+        "all_scenarios_collision_bearing": true,
+        "all_installers_exercised": true,
+        "rows_valid": true,
+        "completed": true,
+        "checked_in_consistent": true
+      },
+      "passed": true
+    }
+  ],
+  "kills": [
+    {
+      "id": "K1_preserve_equivalence_100_collision_transitions",
+      "description": "Current installers preserve equivalence across 100 collision-bearing transitions",
+      "observed": {
+        "required_collision_bearing_transitions": 100,
+        "completed_collision_bearing_transitions": 120,
+        "transition_failures": 102,
+        "harness_errors": 0,
+        "evaluated": true,
+        "all_equivalent": false
+      },
+      "triggered": false,
+      "evaluated": true
+    }
+  ],
+  "evidence_hashes": {
+    "GATE.md": "2416ac79d7a03396cc96e45416de4e3c156bdd6c732d704b4b5dc9a67bd02cb8",
+    "reports/corpus.json": "16d8501a1127c644b0d38e90710f625359654237475837080501f5a18c0676a7",
+    "reports/results.json": "8f1f353489eb4e5f32c6d42d80fbe5f2caa967d33d7a40cf0c7572f3a859024c",
+    "reports/failure-kinds.json": "a20a34d3a2e053af5c1cb808d00c88e1e95a4c06a75b2f3faa8a729934d0bd25",
+    "reports/matrix.json": "9d0d5a08565efdef3a36f084caad9f09fdebe0d8aa5d955f03aa413595206d60",
+    "reports/summary.csv": "600c3cdcc8de9b1a68f74f9ccb964299eae5c62baa1ffe856f3852a3c16f8054",
+    "reports/summary.md": "442912f7b453f7aa680c4954a614608e6797a96a0a6e91a8ad472aad754e7614",
+    "src/wheel_survivor/fixtures.py": "5de73b19e400a7e6b16948a2b6d7d46bafd98ddf2789294a8ccdd8c90798eddf",
+    "src/wheel_survivor/kinds.py": "2c73b796b8c30d5b177c981c5e9fa60e92acbcdc21b73b6b89013fab554c8e81",
+    "src/wheel_survivor/matrix.py": "4312d7bc088e0b85b6d473127a2fe1e65a6c10f501110a9c004cfc251fe5d0b1",
+    "src/wheel_survivor/versions.py": "4637a8ac45fb8af288a72bc9b71043876aa9b317bca1a636498843127c2ca392"
+  }
+}

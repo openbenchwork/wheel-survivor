@@ -138,13 +138,15 @@ uv sync --extra dev --extra installers
 uv run python experiments/fetch_real_wheels.py          # small
 uv run python experiments/fetch_real_wheels.py --all    # add OpenCV/numpy
 
-# 2. Lint and tests
+# 2. Lint, gate freshness, and tests
 uv run ruff check .
-uv run pytest -q -m "not live"     # 29 offline tests (no installer execution)
+uv run python experiments/check_gate.py --check   # recompute gate from checked-in evidence
+uv run pytest -q -m "not live"     # 33 offline tests (no installer execution)
 uv run pytest -q -m live           # 4 live tests (uv + pip; OpenCV test skips if wheels absent)
 
-# 3. Regenerate checked-in reports + 120-transition matrix (~2 minutes)
+# 3. Regenerate checked-in reports + 120-transition matrix (~2 minutes), then gate
 uv run python experiments/run_suite.py --output-dir reports --real all --fresh-matrix
+uv run python experiments/check_gate.py             # rewrites reports/gate.json
 
 # Without real wheels / matrix:
 uv run python experiments/run_suite.py --output-dir reports --real none --skip-matrix
@@ -218,6 +220,31 @@ failures with minimized upstream-ready fixtures**.
 | Undocumented/novel bug claim | **not claimed** | All four failure kinds reproduce public reports (pip #4625/#4670/#14482/#13873, uv #15357/#17645, PyJWT #938). This is a transition-equivalence corpus and evidence harness, not a claim of new bugs |
 
 No upstream issues or PRs were filed; artifacts are for human review.
+
+## Gate (retroactive)
+
+[`GATE.md`](GATE.md) fixes the retro-gate criteria under the workspace gate
+protocol ("Note on earlier batches"), derived from the original proposal's
+local measurable requirements; no external maintenance/adoption clauses are
+used. [`experiments/check_gate.py`](experiments/check_gate.py) recomputes every
+observation from the raw rows in `reports/results.json` / `reports/matrix.json`
+and the fixture/kind definitions, cross-checks checked-in aggregates, runs
+offline fixture materialization twice for determinism, and writes
+[`reports/gate.json`](reports/gate.json) with criteria, kills, flags, evidence
+SHA-256 hashes, and fail-closed handling. Missing, malformed, stale, or
+tampered evidence fails the gate.
+
+| Gate item | Threshold | Observed | Passed |
+|---|---|---|---|
+| `S1_distinct_failure_kinds` | ≥3 distinct verified kinds; all 4 declared kinds verified | 4/4 verified with representative diff suffix checks | true |
+| `S2_minimized_materializable_fixtures` | all verified kinds minimized (≤4 synthetic wheels), 2 byte-identical offline materializations | 4/4 kinds materialized deterministically | true |
+| `S3_curated_suite_integrity` | 14 fixtures (11 synthetic + 3 real) × uv 0.11.32 + pip 26.3.1 = 28 transitions; 7 clean controls equivalent; 12/12 expected failures; 0 missing/unexpected/harness errors/non-zero commands; consistent aggregates | 28/28 transitions, 16 equivalent, 12 failures, 0 errors, all consistent | true |
+| `S4_collision_matrix_health` | complete 60-scenario × 2-installer = 120-transition matrix; ≥100 collision-bearing; all scenarios collision-bearing; 0 harness errors; ≥1 failure | 120/120 completed, 120 collision-bearing, 18 equivalent, 102 failures, 0 errors | true |
+| `K1_preserve_equivalence_100_collision_transitions` | kill iff ≥100 collision-bearing transitions completed and all equivalent with 0 harness errors | 120 completed, 102 failures → evaluated, **not triggered** | false (triggered) |
+
+Gate result: **passed** (`gate_passed = true`, `all_success_passed = true`,
+`kill_triggered = false`). Run `uv run python experiments/check_gate.py --check`
+to verify `reports/gate.json` freshness; CI runs the same check.
 
 ## Prior art
 
@@ -299,16 +326,19 @@ experiments/
   fetch_real_wheels.py   download pinned real wheels (small or --all)
   run_suite.py            curated suite + optional matrix + reports
   run_matrix.py           standalone resumable matrix runner
+  check_gate.py           recompute retro-gate → reports/gate.json; --check freshness
 reports/
   corpus.json           14 fixture manifests, wheel contents/hashes, locks
   results.json          per-transition statuses, diffs, commands, criteria
   failure-kinds.json    4 kinds with prior-art refs, verification, checks
   matrix.json           120 transitions, summary, kill-criterion evaluation
+  gate.json             recomputed gate criteria/kills/flags/evidence hashes
   summary.csv           one row per fixture × installer transition
   summary.md            generated criteria/tables/diffs/matrix/notes
   findings.md           narrative findings, prior art, minimized reproducers, limits
+GATE.md                retro-gate criteria, thresholds, fail-closed rules
 docs/methodology.md     protocol, synchronization conventions, checkpoint, limits
-tests/                  29 offline + 4 live tests
+tests/                  33 offline + 4 live tests
 ```
 
 ## License
